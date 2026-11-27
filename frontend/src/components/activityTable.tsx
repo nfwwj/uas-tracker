@@ -25,16 +25,9 @@ import {
   FieldError
 } from "@/components/ui/field"
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardAction, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+
 import axios from "axios"
-
-
 
 function showToast(title: string, description: string, type: string) {
   toast.add({ title, description, type: type })
@@ -66,12 +59,22 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
   if (activitiesQuery.isPending) return
   if (activitiesQuery.error) return <p>({String(activitiesQuery.error)})</p>
 
+  const pending = activitiesQuery.data.filter((a) => new Date(a.activityDateTime) >= new Date()).length
+
   return (
     <>
-
-    <div className="animate-enter rounded-xl" style={{ animationDelay: "150ms" }}>
+    <Card className="max-h-(--column-h) flex-1 max-w-none! gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t">
+      <CardHeader className="py-4">
+        <CardTitle>Activities</CardTitle>
+        <CardAction className="text-sm text-muted-foreground">
+          {pending} pending
+        </CardAction>
+      </CardHeader>
+    {/* flex min-h-0 flex-1 flex-col: pass the card's leftover height down to the table container so it scrolls */}
+    <div className="animate-enter flex min-h-0 flex-1 flex-col rounded-xl" style={{ animationDelay: "150ms" }}>
     <Table>
-      <TableHeader>
+      {/* sticky: header stays while rows scroll; border-collapse drops its bottom border when stuck, the inset shadow redraws it */}
+      <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
         <TableRow className="cursor-default select-none hover:bg-transparent">
           <TableHead className="w-10 text-xl text-left"></TableHead>
           
@@ -96,7 +99,7 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
           return (
             <TableRow
             key={activity.id} //need this key?
-            className={cn(selected && ("bg-white text-black hover:bg-white"))}
+            className={cn(selected ? "bg-white text-black hover:bg-white" : expired && "bg-red-500/5")}
             onClick={() => toggleRow(activity.id)}>
 
               <TableCell>           
@@ -105,16 +108,15 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
               </TableCell>
               
               <TableCell className={cn("text-lg", expired && ("text-destructive"))}>{activity.activityDate}</TableCell>
-              <TableCell className={cn("text-lg", expired && "text-destructive")}>{activity.activityTime}</TableCell>
+              <TableCell className={cn("text-lg font-mono", expired && "text-destructive")}>{activity.activityTime}</TableCell>
               {/* <TableCell className="text-lg">{activity.id}</TableCell> */}
           </TableRow>
           )})}
           
-          
-        
       </TableBody>
     </Table>
     </div>
+    </Card>
     
     {activitiesQuery.data.length > 0 && (<NotamInput selected={selectedIds} permitId={permitId} onTaken={() =>setSelectedIds([])} dataLength={activitiesQuery.data.length}></NotamInput>)}
     

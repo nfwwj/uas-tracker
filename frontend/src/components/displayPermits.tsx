@@ -62,7 +62,7 @@ function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Permit) =>
 
 
        <p className='text-sm text-muted-foreground animate-enter' style={{animationDelay:`${permits.length * 400}ms` }}>Dislaying {permits.length} of {total} permits</p>
-      <p className='text-sm text-muted-foreground animate-enter' style={{animationDelay:`${permits.length * 400}ms` }}>Arranged by soonest starting activity.</p>
+
      
   </>
   )
@@ -83,14 +83,17 @@ function PermitCard({ permit, onSelect, selected }: { permit: Permit, onSelect: 
       render={<button type="button" />}
       onClick={() => onSelect(permit)}
       className={cn(
-        'cursor-pointer hover:bg-muted',
+        'cursor-pointer hover:bg-muted min-h-25',
         selected && ("bg-white text-black hover:bg-white")
       )}    
     >
-      <ItemMedia className="w-10 flex-col gap-0">
-            <span className="text-xl font-bold leading-none">{day}</span>
-            <span className="text-sm font-semibold uppercase">{month}</span>
+      <div className='items-enter'>
+        <ItemMedia className="w-10 flex-col gap-0">
+            <span className="text-2xl font-bold leading-none">{day}</span>
+            <span className="text-md font-semibold uppercase">{month}</span>
       </ItemMedia>
+      </div>
+      
       <ItemContent>
         <ItemTitle className="font-mono">{permit.applicationNum}</ItemTitle>
         <ItemDescription>{permit._count.activities} pending</ItemDescription>

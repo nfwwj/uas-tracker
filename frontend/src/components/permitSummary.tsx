@@ -54,7 +54,7 @@ export function StatsStrip() {
                 <span className="text-5xl font-semibold font-mono">{left}</span>
                 <span className="text-muted-foreground">{left == 1 ? "activity" : "activities"} remaining</span>
                  {data.expired > 0 && (
-                   <span className="ml-auto rounded-md bg-destructive/10 px-2 py-0.5 text-xs text-destructive/80">{data.expired} expired</span>
+                   <span className="ml-auto rounded-sm bg-destructive/10 px-2 py-0.5 text-xs text-destructive/80">{data.expired} expired</span>
                     )}
               </div>
               <Progress value={coveredPct} className="[&_[data-slot=progress-indicator]]:bg-yellow-400"/>

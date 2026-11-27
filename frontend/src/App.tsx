@@ -4,8 +4,9 @@ import DetailsCard from './components/detailsCard'
 
 import { type Permit } from './types/permit'
 
+// import ShowActivityTable from './components/activityTable'
+import ShowActivityTable2 from './components/activityTable2'
 import ShowActivityTable from './components/activityTable'
-
 import { Toaster } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
 
@@ -91,6 +92,7 @@ export default function App() {
             </div>
             <div className='activity-table'>
               {selectedPermit && (<ShowActivityTable key= {selectedPermit.id } permitId={selectedPermit.id}></ShowActivityTable>)}
+              {/* {selectedPermit && (<ShowActivityTable2 key={selectedPermit.id} permitId={selectedPermit.id} />)} */}
               
             </div>
 
