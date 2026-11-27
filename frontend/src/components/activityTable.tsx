@@ -63,7 +63,7 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
 
   return (
     <>
-    <Card className="max-h-(--column-h) flex-1 max-w-none! gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t">
+    <Card className="max-h-(--column-h) min-w-xl animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "200ms" }}>
       <CardHeader className="py-4">
         <CardTitle>Activities</CardTitle>
         <CardAction className="text-sm text-muted-foreground">
@@ -71,7 +71,7 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
         </CardAction>
       </CardHeader>
     {/* flex min-h-0 flex-1 flex-col: pass the card's leftover height down to the table container so it scrolls */}
-    <div className="animate-enter flex min-h-0 flex-1 flex-col rounded-xl" style={{ animationDelay: "150ms" }}>
+    <div className=" flex min-h-0 flex-1 flex-col rounded-xl" style={{ animationDelay: "150ms" }}>
     <Table>
       {/* sticky: header stays while rows scroll; border-collapse drops its bottom border when stuck, the inset shadow redraws it */}
       <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
@@ -107,8 +107,8 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
                 checked={selected}/>
               </TableCell>
               
-              <TableCell className={cn("text-lg", expired && ("text-destructive"))}>{activity.activityDate}</TableCell>
-              <TableCell className={cn("text-lg font-mono", expired && "text-destructive")}>{activity.activityTime}</TableCell>
+              <TableCell className={cn("text-lg", expired && (" text-red-300"))}>{activity.activityDate}</TableCell>
+              <TableCell className={cn("text-lg font-mono", expired && " text-red-300")}>{activity.activityTime}</TableCell>
               {/* <TableCell className="text-lg">{activity.id}</TableCell> */}
           </TableRow>
           )})}

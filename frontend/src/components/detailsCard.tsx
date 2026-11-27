@@ -59,7 +59,7 @@ function DetailsCard({ permit, onDelete }: { permit: Permit, onDelete: (permit: 
 
   return(
     <>
-        <Card className="animate-enter">
+        <Card className="animate-enter max-h-(--column-h)">
           <CardHeader>
             <p className="text-xs font-medium text-muted-foreground animate-pulse">CURRENTLY DISPLAYING</p>
             <CardTitle>{permit.applicationNum}</CardTitle>

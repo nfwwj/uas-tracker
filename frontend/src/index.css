@@ -70,7 +70,8 @@
 .details-column{
   display: flex;        /* gap does nothing without flex/grid */
   flex-direction: column;
-  flex: 0 0 22rem;
+  flex: 0 0 24rem;
+  max-height: var(--column-h);  /* never taller than the permit column; the prev NOTAMs card shrinks and scrolls */
   gap: 0.5rem;
   align-self: flex-start;
   top: 4.5rem;          /* below the sticky header (~3.5rem) + 1rem gap */
@@ -94,7 +95,7 @@
   flex-direction: row;
   gap: 0.5rem;
   align-items: flex-start;
-  
+
 }
 
 /* activityTable.tsx */

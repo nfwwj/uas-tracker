@@ -98,20 +98,21 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
   } 
  return (
     <>
-    {/* <p className="text-2xl font-bold animate-enter" style={{ animationDelay: "250ms" }}>Previous NOTAMs</p> */}
-  <Card className="animate-enter">
+  <Card className="animate-enter max-h-(--column-h) overflow-hidden [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden">
           <CardHeader>
             <CardTitle>Previous NOTAMs taken</CardTitle>
             <CardDescription>Not arranged in order.</CardDescription>
           </CardHeader>
 
-          <CardContent>
-            <Table> 
-             
-              <TableHeader>
+          <CardContent className="flex min-h-0 flex-1 flex-col">
+            <Table>
+
+              {/* sticky: header stays while rows scroll; the inset shadow redraws its bottom border */}
+              <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
                 <TableRow className="cursor-default hover:bg-transparent">
                   <TableHead>Mref</TableHead>
                   <TableHead>Taken By</TableHead>
+                  <TableHead /> 
                 </TableRow>
               </TableHeader>
               <TableBody >
