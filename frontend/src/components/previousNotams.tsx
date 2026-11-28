@@ -96,7 +96,7 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
     return (
     <>
     {/* <p className="text-2xl font-bold animate-enter"  style={{ animationDelay: "250ms" }} >Previous NOTAMs</p> */}
-    <Card className="animate-enter flex-1 min-h-0" style={{ animationDelay: "50ms" }}>
+    <Card className="animate-enter flex-1" style={{ animationDelay: "50ms" }}>
             <CardHeader>
               <CardTitle>Previous NOTAMs taken</CardTitle>
               <CardDescription>No previous NOTAMs taken.</CardDescription>

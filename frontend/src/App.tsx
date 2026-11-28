@@ -1,11 +1,10 @@
 import { useEffect, useState , Fragment} from 'react'
-import DisplayPermits from './components/displayPermits'
-import DetailsCard from './components/detailsCard'
 
+import DetailsCard from './components/detailsCard'
+import { DisplayPermits } from './components/DisplayPermits'
 import { type Permit } from './types/permit'
 
-// import ShowActivityTable from './components/activityTable'
-import ShowActivityTable2 from './components/activityTable2'
+
 import ShowActivityTable from './components/activityTable'
 import { Toaster } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
@@ -76,24 +75,25 @@ export default function App() {
        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
           <Toaster timeout={3500} />
 
-            <div className="permit-column">
-              <DisplayPermits onSelect={setSelectedPermit} selectedId={selectedPermit?.id} />
-            </div>
+           
+            <DisplayPermits onSelect={setSelectedPermit} selectedId={selectedPermit?.id} />
+         
 
+            {/* columns render only when a permit is selected, so an empty page leaves the row to the permits card */}
+            {selectedPermit && (
             <div className="details-column">
-              {selectedPermit && (
                  <Fragment key={selectedPermit.id}>
                 <DetailsCard permit={selectedPermit}  onDelete={setSelectedPermit}/>
                 <ShowPreviousMrefs  permitId={selectedPermit.id} />
                 </Fragment>
-              )
-              }
             </div>
+            )}
+            {selectedPermit && (
             <div className='activity-table'>
-              {selectedPermit && (<ShowActivityTable key= {selectedPermit.id } permitId={selectedPermit.id}></ShowActivityTable>)}
+              <ShowActivityTable key= {selectedPermit.id } permitId={selectedPermit.id}></ShowActivityTable>
               {/* {selectedPermit && (<ShowActivityTable2 key={selectedPermit.id} permitId={selectedPermit.id} />)} */}
-              
             </div>
+            )}
 
             {/* <div className='previousnotams-column'>
               {selectedPermit && ( <ShowPreviousMrefs key= {selectedPermit.id } permitId={selectedPermit.id} />)}

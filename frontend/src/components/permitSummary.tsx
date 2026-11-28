@@ -33,7 +33,7 @@ export function StatsStrip() {
   return (
     <>
    
-     <div className="flex flex-[6] gap-2">
+     <div className="flex flex-[6] gap-3">
       {months.map(({ label, summary }) => {
         const data = summary.data[0]
 
@@ -42,13 +42,13 @@ export function StatsStrip() {
         const coveredPct = takeable === 0 ? 0 : Math.round(data.completed / takeable * 100)
  
         return (
-          <Card key={summary.month} className="flex-1  max-w-none!">
+          <Card key={summary.month} className="flex-1 max-w-none!">
             <CardHeader>
               <CardTitle className="text-2xl">{summary.month} {summary.year}</CardTitle>
             <CardDescription>{data.permits} {data.permits === 1 ? "Permit" : "Permits"} · {data.total} Activities</CardDescription>
            
             </CardHeader>
-            <CardContent className="flex flex-col gap-3 px-5">
+            <CardContent className="flex flex-col gap-3">
         
               <div className="flex items-baseline gap-2">
                 <span className="text-5xl font-semibold font-mono">{left}</span>
@@ -66,13 +66,14 @@ export function StatsStrip() {
       </div>
 
       <div className="flex flex-[2]">
-        <Card className="flex-1  max-w-none!">
+        <Card className="flex-1 max-w-none!">
         <CardHeader>
           <CardTitle className="text-2xl">NOTAMs taken</CardTitle>
           <CardDescription>{data.current.month} {data.current.year}</CardDescription>
         </CardHeader>
-        <CardContent className="px-5">
+        <CardContent className=" flex items-baseline gap-2">
           <span className="text-5xl font-semibold font-mono">{data.current.data[0].notams}</span>
+           <span className="text-muted-foreground">this month</span>
         </CardContent>
       </Card>
       </div>
@@ -83,7 +84,7 @@ export function StatsStrip() {
           <CardTitle className="text-2xl">Starting within 72hrs</CardTitle>
           <CardDescription>{data.current.month} {data.current.year}</CardDescription>
         </CardHeader>
-        <CardContent className="px-5">
+        <CardContent>
           <div className="flex items-baseline gap-2">
             <span className="text-5xl font-semibold font-mono">{data.current.data[0].dueSoon}</span>
             <span className="text-muted-foreground">{data.current.data[0].dueSoon === 1 ? "activity requires" : "activities require"} NOTAM</span>

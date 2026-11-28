@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getPermits, getTotalNumPermits } from '../api/permitAPI'
 import { type Permit} from '../types/permit'
-
-
-
+import { Ghost } from 'lucide-react'
 import {
   useQuery,
   useMutation,
@@ -12,6 +10,7 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 
+import { AddPermitDialog } from './addPermit'
 import {
   Item,
   ItemActions,
@@ -21,23 +20,22 @@ import {
   ItemMedia
 } from "@/components/ui/item"
 import { cn } from "cn"
-import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react"
+import { ChevronRightIcon, ExternalLinkIcon, Inbox } from "lucide-react"
+import { Card, CardAction, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription } from "@/components/ui/empty"
 
 import { Spinner } from "@/components/ui/spinner"
 
-function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Permit) => void, selectedId: number | null}){
-  
+export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Permit) => void, selectedId: number | null}){
   const { data: permits = [], error, isPending } = useQuery({
     queryKey: ["permits"],
     queryFn: getPermits,
   })
 
-  // key starts with "permits", so invalidateQueries({ queryKey: ["permits"] }) after a write refetches this too
   const { data: total } = useQuery({
     queryKey: ["permits", "count"],
     queryFn: getTotalNumPermits,
   })
-
 
   if (isPending){
     return (
@@ -48,28 +46,42 @@ function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Permit) =>
   )
   } 
   if (error) return <p>({String(error)})</p>
-  if (permits.length == 0) return <p>No permits to show. Be the first to add one!</p>
-
  
+  if (!permits || permits.length == 0){
+    return (
+      <>
+       <div className='flex flex-1 min-h-(--column-h) max-h-(--column-h)'>
+    <Card className='flex-1 max-w-none!'>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia><Ghost className='size-40 opacity-50'></Ghost></EmptyMedia>
+          <EmptyTitle>No outstanding permits to show.</EmptyTitle>
+          <EmptyDescription>Be the first to add one!</EmptyDescription>
+          <AddPermitDialog />
+        </EmptyHeader>
+      </Empty>
+    </Card>
+    </div>
+      </>
+     
+  )
+  }
 
   return(
    <>
+   <div className="permit-column">
       {permits.map((permit, i)=>(
         <div key={permit.id} className="animate-enter" style={{ animationDelay: `${i * 400}ms` }}>
           <PermitCard permit={permit} onSelect={onSelect} selected={permit.id === selectedId}/>
         </div>
       ))}
-
-
-       <p className='text-sm text-muted-foreground animate-enter' style={{animationDelay:`${permits.length * 400}ms` }}>Dislaying {permits.length} of {total} permits</p>
-
-     
+       <p className='text-sm text-muted-foreground animate-enter' style={{animationDelay:`${permits.length * 400}ms` }}>Dislaying {permits.length} of {total} permits</p>  
+  </div>
   </>
   )
 }
 
-
-function PermitCard({ permit, onSelect, selected }: { permit: Permit, onSelect: (permit: Permit) => void , selected: boolean | null}){
+export function PermitCard({ permit, onSelect, selected }: { permit: Permit, onSelect: (permit: Permit) => void , selected: boolean | null}){
 
   const date = new Date(permit.activities[0].activityDateTime)
   const day = date.toLocaleDateString('en-GB', { day: '2-digit', timeZone: 'Asia/Singapore' })        // "19"
@@ -106,4 +118,4 @@ function PermitCard({ permit, onSelect, selected }: { permit: Permit, onSelect: 
   )
 }
 
-export default DisplayPermits
+

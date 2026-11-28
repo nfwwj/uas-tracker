@@ -124,8 +124,8 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
                 checked={selected}/>
               </TableCell>
               
-              <TableCell className={cn("text-lg", expired && (" text-red-300"))}>{activity.activityDate}</TableCell>
-              <TableCell className={cn("text-lg font-mono", expired && " text-red-300")}>{activity.activityTime}</TableCell>
+              <TableCell className={cn("text-xl", expired && (" text-red-300"))}>{activity.activityDate}</TableCell>
+              <TableCell className={cn("text-xl font-mono", expired && " text-red-300")}>{activity.activityTime}</TableCell>
               {/* <TableCell className="text-lg">{activity.id}</TableCell> */}
           </TableRow>
           )})}
