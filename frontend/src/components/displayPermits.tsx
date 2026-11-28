@@ -71,7 +71,7 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
    <>
    <div className="permit-column">
       {permits.map((permit, i)=>(
-        <div key={permit.id} className="animate-enter" style={{ animationDelay: `${i * 400}ms` }}>
+        <div key={permit.id} className="animate-enter" style={{ animationDelay: `${i * 200}ms` }}>
           <PermitCard permit={permit} onSelect={onSelect} selected={permit.id === selectedId}/>
         </div>
       ))}

@@ -2,7 +2,11 @@ import {
   Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle,
 } from "@/components/ui/card"
 
+import CountUp from './CountUp'
+
 import { Progress } from "@/components/ui/progress"
+
+import NumberFlow from '@number-flow/react'
 
 import { useQuery } from "@tanstack/react-query"
 import { getMonthSummary } from "../api/permitAPI"
@@ -51,7 +55,16 @@ export function StatsStrip() {
             <CardContent className="flex flex-col gap-3">
         
               <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-semibold font-mono">{left}</span>
+                <span className="text-5xl font-semibold font-mono">
+                  <CountUp
+                    from={0}
+                    to={left}
+                    mode="roll"
+                    easing="easeOut"
+                    duration={3.5}
+                    trigger="load"
+                  />
+                </span>
                 <span className="text-muted-foreground">{left == 1 ? "activity" : "activities"} remaining</span>
                  {data.expired > 0 && (
                    <span className="ml-auto rounded-sm bg-destructive/10 px-2 py-0.5 text-xs text-destructive/80">{data.expired} expired</span>
@@ -72,21 +85,40 @@ export function StatsStrip() {
           <CardDescription>{data.current.month} {data.current.year}</CardDescription>
         </CardHeader>
         <CardContent className=" flex items-baseline gap-2">
-          <span className="text-5xl font-semibold font-mono">{data.current.data[0].notams}</span>
+          <span className="text-5xl font-semibold font-mono">
+            <CountUp
+              from={0}
+              to= {data.current.data[0].notams}
+              mode="roll"
+              easing="easeOut"
+              duration={3.5}
+              trigger="load"
+            />
+            </span>
            <span className="text-muted-foreground">this month</span>
         </CardContent>
       </Card>
       </div>
 
         <div className="flex flex-[2]">
-        <Card className="flex-1  max-w-none!">
+        <Card className="flex-1  max-w-none! ring-yellow-400/50">
         <CardHeader>
           <CardTitle className="text-2xl">Starting within 72hrs</CardTitle>
           <CardDescription>{data.current.month} {data.current.year}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-baseline gap-2">
-            <span className="text-5xl font-semibold font-mono">{data.current.data[0].dueSoon}</span>
+            <span className="text-5xl font-semibold font-mono">
+               <CountUp
+              from={0}
+              to={data.current.data[0].dueSoon}
+              mode="roll"
+              easing="easeOut"
+              duration={4}
+              trigger="load"
+            />
+              
+              </span>
             <span className="text-muted-foreground">{data.current.data[0].dueSoon === 1 ? "activity requires" : "activities require"} NOTAM</span>
           </div>
           
