@@ -72,6 +72,7 @@
   flex-direction: column;
   flex: 0 0 24rem;
   max-height: var(--column-h);  /* never taller than the permit column; the prev NOTAMs card shrinks and scrolls */
+  min-height: var(--column-h);
   gap: 0.5rem;
   align-self: flex-start;
   top: 4.5rem;          /* below the sticky header (~3.5rem) + 1rem gap */

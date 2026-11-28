@@ -13,6 +13,15 @@ import {
 } from "@/components/ui/popover"
 
 import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -51,7 +60,7 @@ import {
 
 import { Button } from "@/components/ui/button"
 
-import { Trash2Icon, SquarePen } from "lucide-react"
+import { Trash2Icon, SquarePen, Ghost } from "lucide-react"
 
 import {
   AlertDialog,
@@ -87,18 +96,29 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
     return (
     <>
     {/* <p className="text-2xl font-bold animate-enter"  style={{ animationDelay: "250ms" }} >Previous NOTAMs</p> */}
-    <Card className="animate-enter">
+    <Card className="animate-enter flex-1 min-h-0">
             <CardHeader>
               <CardTitle>Previous NOTAMs taken</CardTitle>
               <CardDescription>No previous NOTAMs taken.</CardDescription>
             </CardHeader>
+
+            <Empty>
+              <EmptyHeader>
+                 <EmptyMedia variant="icon" className="size-10">
+                   <Ghost className='size-5'></Ghost>
+                  </EmptyMedia>
+                <EmptyTitle>No NOTAMs taken yet.</EmptyTitle>
+                <EmptyDescription>Be the first to take one!</EmptyDescription>
+              </EmptyHeader>
+          
+            </Empty>
     </Card>
     </>
 ) 
   } 
  return (
     <>
-  <Card className="animate-enter max-h-(--column-h)  [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden">
+  <Card className="animate-enter flex-1 min-h-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden">
           <CardHeader>
             <CardTitle>Previous NOTAMs taken</CardTitle>
             <CardDescription>Not arranged in order.</CardDescription>

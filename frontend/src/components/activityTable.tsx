@@ -11,13 +11,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
-
+ import {CircleCheck} from "lucide-react"
 import {
   Field,
   FieldDescription,
@@ -63,7 +73,7 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
 
   return (
     <>
-    <Card className="max-h-(--column-h) min-w-xl animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "200ms" }}>
+    <Card className="min-h-(--column-h) max-h-(--column-h) min-w-xl  animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "200ms" }}>
       <CardHeader className="py-4">
         <CardAction className="text-sm text-muted-foreground">
           {pending} pending
@@ -71,25 +81,35 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
       </CardHeader>
 
     <div className=" flex min-h-0 flex-1 flex-col rounded-xl" style={{ animationDelay: "150ms" }}>
+      
+    {activitiesQuery.data.length === 0 ? (
+      <>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon" className="size-10">
+            <CircleCheck className="size-5"></CircleCheck>
+          </EmptyMedia>
+          <EmptyTitle>NOTAM has been taken for all activities.</EmptyTitle>
+          <EmptyDescription>No more activities found.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+
+        </EmptyContent>
+      </Empty>
+      </>
+    ) : (
     <Table>
       <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
         <TableRow className="cursor-default select-none hover:bg-transparent">
           <TableHead className="w-10 text-xl text-left"></TableHead>
-          
+
           <TableHead>Activity Date</TableHead>
           <TableHead>Time</TableHead>
         </TableRow>
       </TableHeader>
 
       <TableBody className="cursor-pointer select-none">
-          {activitiesQuery.data.length === 0 ? (
-            <TableRow>
-               <TableCell colSpan={4} className="text-center text-muted-foreground">
-              No more pending activities.
-            </TableCell>
-            </TableRow>
-          ) :
-          activitiesQuery.data.map((activity) => {
+          {activitiesQuery.data.map((activity) => {
           const selected = selectedIds.includes(activity.id)
           const expired = new Date(activity.activityDateTime) < new Date()
 
@@ -112,6 +132,8 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
           
       </TableBody>
     </Table>
+    )}
+    
     </div>
     </Card>
     
