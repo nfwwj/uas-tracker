@@ -45,7 +45,8 @@
 .main-layout {
   display: flex;
   gap: 0.5rem;
-  margin-left: 2rem
+  margin-left: 2rem;
+  margin-right: 2rem;
 }
 
 .stats-column{
@@ -96,6 +97,7 @@
   flex-direction: row;
   gap: 0.5rem;
   align-items: flex-start;
+  flex: 1;
 
 }
 
@@ -104,8 +106,9 @@
 .notam-form {
   display: flex;
   flex-direction: column;
-
   gap: 1rem;
+  max-height: var(--column-h);  /* never taller than the permit column; the prev NOTAMs card shrinks and scrolls */
+
 }
 
 /* app.tsx; same as .activity-column */

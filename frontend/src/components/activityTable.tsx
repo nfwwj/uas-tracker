@@ -73,7 +73,7 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
 
   return (
     <>
-    <Card className="min-h-(--column-h) max-h-(--column-h) min-w-2xl  animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "200ms" }}>
+    <Card className="min-h-(--column-h) max-h-(--column-h) flex-1  animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "100ms" }}>
       <CardHeader className="py-4">
         <CardAction className="text-sm text-muted-foreground">
           {pending} pending
@@ -137,22 +137,21 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
     </div>
     </Card>
     
-    {activitiesQuery.data.length > 0 && (<NotamInput selected={selectedIds} permitId={permitId} onTaken={() =>setSelectedIds([])} dataLength={activitiesQuery.data.length}></NotamInput>)}
+    <NotamInput selected={selectedIds} permitId={permitId} onTaken={() =>setSelectedIds([])} onClear={() => setSelectedIds([])} dataLength={activitiesQuery.data.length}></NotamInput>
     
     </>
   )
 }
 
-export function NotamInput({selected, permitId, onTaken, dataLength}: {selected: number[], permitId: number, onTaken: () => void, dataLength: number}){
+export function NotamInput({selected, permitId, onTaken, onClear, dataLength}: {selected: number[], permitId: number, onTaken: () => void, onClear: () => void, dataLength: number}){
   const queryClient = useQueryClient()
   const mrefRef = useRef<HTMLInputElement>(null)
   const takenByRef = useRef<HTMLInputElement>(null)
   const check1Ref = useRef<HTMLInputElement>(null)
   const check2Ref = useRef<HTMLInputElement>(null)
   const [resetKey, setresetKey] = useState<number>(0)
-  const [error, setError] = useState<string | null>(null)
 
- 
+
   const mutation = useMutation({
     mutationFn: takeNotam,
     onSuccess: () => {
@@ -179,7 +178,6 @@ export function NotamInput({selected, permitId, onTaken, dataLength}: {selected:
   })
 
   function handleSubmit(){
-    setError(null)
     const mref = mrefRef.current?.value.trim() ?? ""
     const takenBy = takenByRef.current?.value.trim() ?? ""
     const checked1 = check1Ref.current?.checked ?? false
@@ -195,21 +193,46 @@ export function NotamInput({selected, permitId, onTaken, dataLength}: {selected:
     }
 
     if (!/^M\d{9}$/.test(mref)) {
-      setError("Ensure Mref is correctly typed.")
+      toast.add({
+      title: "Incorrect Mref format!",
+      description: `Ensure Mref is typed correctly.`,
+      type: "warning"
+    })
       return
     }
 
     mutation.mutate({ ids: selected, mref, takenBy })
   }
 
+  function clearSelection(){
+    onClear()
+  }
+
+  
   return(
-    <div className="notam-column">
-     <Card className="animate-enter" style={{ animationDelay: "225ms" }}>
-         <CardContent className="notam-form">
-             <Field>
+    <div className="notam-column relative">
+     <Card className="animate-enter min-h-(--column-h) max-h-(--column-h) flex" style={{ animationDelay: "150ms" }}>
+         <CardContent className="notam-form flex-1">
+    
+          {dataLength == 0 ? (
+            <>
+             <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant="icon" className="size-10">
+                <CircleCheck className="size-5"></CircleCheck>
+              </EmptyMedia>
+              <EmptyTitle>NOTAM has been taken for all activities.</EmptyTitle>
+              <EmptyDescription>No more activities found.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+          </>
+          ):
+                  
+            ( 
+            <>
+            <Field>
                 <FieldLabel htmlFor="mref">NOTAM Mref<span className="text-destructive">*</span></FieldLabel>
                 <Input id="mref" type="text" placeholder="M202601234" ref={mrefRef} required/>           
-                <FieldError>{error}</FieldError>
                 <FieldLabel htmlFor="takenby">Taken By<span className="text-destructive">*</span></FieldLabel>
                 <Input id="takenby" type="text" placeholder="Model" ref={takenByRef} required />
 
@@ -226,21 +249,19 @@ export function NotamInput({selected, permitId, onTaken, dataLength}: {selected:
               <Label htmlFor="check2">No more than 3 DLY BTN, or more than the maximum number of activity records allowed, are being taken.</Label>
             </Field>
 
-            <Field orientation="horizontal">
-              <Checkbox id="check3"/>
-              <Label htmlFor="check3"><span className="animate-rainbow">(optional) Model is awesome!</span></Label>
-            </Field>
-            
              </div>
-          
-            <p className='text-sm text-muted-foreground'>Selected {selected.length} of {dataLength ?? "?"} record(s)</p>
+            <div className="mt-auto flex flex-col gap-2">
+            <p className='text-sm text-muted-foreground mt-auto'>Selected {selected.length} of {dataLength ?? "?"} record(s)</p>
 
-           <Button type="button" onClick={handleSubmit} disabled={mutation.isPending} className="notam-submit">
+             <Button type="button" onClick={handleSubmit} disabled={mutation.isPending} className="notam-submit">
               {mutation.isPending && <Spinner />}
               Submit
             </Button>
+            <Button type="button" variant="outline" onClick={clearSelection}>Clear selection</Button>
+          </div>
+            </>
+          )}
          </CardContent>
-
     </Card>
     </div>
   )
