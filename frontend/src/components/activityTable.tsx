@@ -65,22 +65,19 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
     <>
     <Card className="max-h-(--column-h) min-w-xl animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "200ms" }}>
       <CardHeader className="py-4">
-        <CardTitle>Activities</CardTitle>
         <CardAction className="text-sm text-muted-foreground">
           {pending} pending
         </CardAction>
       </CardHeader>
-    {/* flex min-h-0 flex-1 flex-col: pass the card's leftover height down to the table container so it scrolls */}
+
     <div className=" flex min-h-0 flex-1 flex-col rounded-xl" style={{ animationDelay: "150ms" }}>
     <Table>
-      {/* sticky: header stays while rows scroll; border-collapse drops its bottom border when stuck, the inset shadow redraws it */}
       <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
         <TableRow className="cursor-default select-none hover:bg-transparent">
           <TableHead className="w-10 text-xl text-left"></TableHead>
           
           <TableHead>Activity Date</TableHead>
           <TableHead>Time</TableHead>
-          {/* <TableHead>Activity ID</TableHead> */}
         </TableRow>
       </TableHeader>
 

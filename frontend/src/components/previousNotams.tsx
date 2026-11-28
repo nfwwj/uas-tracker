@@ -98,7 +98,7 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
   } 
  return (
     <>
-  <Card className="animate-enter max-h-(--column-h) overflow-hidden [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden">
+  <Card className="animate-enter max-h-(--column-h)  [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden">
           <CardHeader>
             <CardTitle>Previous NOTAMs taken</CardTitle>
             <CardDescription>Not arranged in order.</CardDescription>
