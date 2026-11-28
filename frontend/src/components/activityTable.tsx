@@ -73,7 +73,7 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
 
   return (
     <>
-    <Card className="min-h-(--column-h) max-h-(--column-h) min-w-xl  animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "200ms" }}>
+    <Card className="min-h-(--column-h) max-h-(--column-h) min-w-2xl  animate-enter max-w-none gap-0 overflow-hidden py-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden [&_[data-slot=table-container]]:rounded-none [&_[data-slot=table-container]]:ring-0 [&_[data-slot=table-container]]:border-t" style={{ animationDelay: "200ms" }}>
       <CardHeader className="py-4">
         <CardAction className="text-sm text-muted-foreground">
           {pending} pending

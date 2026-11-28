@@ -65,6 +65,7 @@ export default function App() {
       {/* <Button variant="ghost">Add permit</Button> */}
      <PermitSearch onSelect={setSelectedPermit} />
      <AddPermitDialog />
+     <UserBadge />
 
     </nav>
   </header>
@@ -78,8 +79,6 @@ export default function App() {
             <div className="permit-column">
               <DisplayPermits onSelect={setSelectedPermit} selectedId={selectedPermit?.id} />
             </div>
-
-            <UserBadge />
 
             <div className="details-column">
               {selectedPermit && (
