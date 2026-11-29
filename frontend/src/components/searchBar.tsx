@@ -20,23 +20,10 @@ export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void 
     placeholderData: keepPreviousData //?
   })
 
-  const options = ["Application Number", "Mref"]
+  // const options = ["Application Number", "Mref"]
 
   return (
     <>
-     <Combobox items={options}>
-      <ComboboxInput placeholder="Search By (WIP)" disabled className="w-48" />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(item) => (
-            <ComboboxItem key={item} value={item}>
-              {item}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
 
     <Combobox
       items={search.data ?? []}

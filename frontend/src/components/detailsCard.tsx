@@ -3,25 +3,6 @@ import { type Permit } from '../types/permit'
 import { deletePermit } from '../api/permitAPI'
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
-
-import { Separator } from "@/components/ui/separator"
-
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "@/components/ui/field"
-
-import { Input } from "@/components/ui/input"
-
 import { toast } from "@/components/ui/toast"
 import {
   Card,

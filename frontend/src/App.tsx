@@ -1,9 +1,11 @@
 import { useEffect, useState , Fragment} from 'react'
 
+import {BrowserRouter, Route, Routes, Link} from "react-router-dom"
 import DetailsCard from './components/detailsCard'
 import { DisplayPermits } from './components/DisplayPermits'
 import { type Permit } from './types/permit'
 
+import { Home } from './components/Home'
 
 import ShowActivityTable from './components/activityTable'
 import { Toaster } from "@/components/ui/toast"
@@ -50,10 +52,9 @@ export default function App() {
     )
   }
    
-
   return(
     <>
-    <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-background px-6 py-3"> 
+        <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-background px-6 py-3"> 
 
         <div className='flex items-center cursor-pointer'>
           <Plane className='h-5 w-5' />
@@ -61,47 +62,13 @@ export default function App() {
         </div>
        
     <nav className="flex gap-2">
-      {/* <Button variant="ghost">Add permit</Button> */}
      <PermitSearch onSelect={setSelectedPermit} />
      <AddPermitDialog />
      <UserBadge />
 
     </nav>
   </header>
-   <div className='stats-column'>
-        <StatsStrip></StatsStrip>
-    </div>
-    <main className="main-layout">
-       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-          <Toaster timeout={3500} />
-
-           
-            <DisplayPermits onSelect={setSelectedPermit} selectedId={selectedPermit?.id} />
-         
-
-            {/* columns render only when a permit is selected, so an empty page leaves the row to the permits card */}
-            {selectedPermit && (
-            <div className="details-column">
-                 <Fragment key={selectedPermit.id}>
-                <DetailsCard permit={selectedPermit}  onDelete={setSelectedPermit}/>
-                <ShowPreviousMrefs  permitId={selectedPermit.id} />
-                </Fragment>
-            </div>
-            )}
-            {selectedPermit && (
-            <div className='activity-table'>
-              <ShowActivityTable key= {selectedPermit.id } permitId={selectedPermit.id}></ShowActivityTable>
-              {/* {selectedPermit && (<ShowActivityTable2 key={selectedPermit.id} permitId={selectedPermit.id} />)} */}
-            </div>
-            )}
-
-            {/* <div className='previousnotams-column'>
-              {selectedPermit && ( <ShowPreviousMrefs key= {selectedPermit.id } permitId={selectedPermit.id} />)}
-            </div> */}
-        </ThemeProvider>
-    </main>
-
+    <Home></Home>
     </>
   )
 }
-
