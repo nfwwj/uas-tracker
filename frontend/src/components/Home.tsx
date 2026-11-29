@@ -37,8 +37,8 @@ import ShowPreviousMrefs from "./previousNotams"
 
 import { StatsStrip } from './permitSummary'
 
-export function Home(){
-    const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
+export function Home({selectedPermit, onSelect}: {selectedPermit: Permit | null, onSelect: (permit: Permit | null) => void}){
+    // const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
     
     return(
         <>
@@ -49,7 +49,7 @@ export function Home(){
             <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
                 <Toaster timeout={3500} />
 
-                <DisplayPermits onSelect={setSelectedPermit} selectedId={selectedPermit?.id} />
+                <DisplayPermits onSelect={onSelect} selectedId={selectedPermit?.id ?? null} />
 
                 {!selectedPermit && (
                     <NoneSelected></NoneSelected>
@@ -58,7 +58,7 @@ export function Home(){
                 {selectedPermit && (
                     <div className="details-column">
                         <Fragment key={selectedPermit.id}>
-                            <DetailsCard permit={selectedPermit}  onDelete={setSelectedPermit}/>
+                            <DetailsCard permit={selectedPermit} onDelete={onSelect}/>
                             <ShowPreviousMrefs  permitId={selectedPermit.id} />
                         </Fragment>
                     </div>

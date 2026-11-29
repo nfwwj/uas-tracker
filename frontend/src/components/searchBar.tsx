@@ -20,8 +20,6 @@ export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void 
     placeholderData: keepPreviousData //?
   })
 
-  // const options = ["Application Number", "Mref"]
-
   return (
     <>
 
@@ -31,7 +29,6 @@ export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void 
       inputValue={q}
       onInputValueChange={setQ}
       autoHighlight
-    
     >
      
       <ComboboxInput placeholder="CAAS/AP1/2026/1760" showTrigger={false} className="w-72">

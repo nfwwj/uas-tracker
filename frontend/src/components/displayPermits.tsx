@@ -122,13 +122,13 @@ export function PermitCard({ permit, onSelect, selected }: { permit: Permit, onS
       render={<button type="button" />}
       onClick={() => onSelect(permit)}
       className={cn(
-        'cursor-pointer hover:bg-muted min-h-25',
+        'cursor-pointer hover:bg-muted min-h-28',
         selected && ("bg-white text-black hover:bg-white")
       )}    
     >
       <div className='items-enter'>
         <ItemMedia className="w-10 flex-col gap-0">
-            <span className="text-2xl font-bold leading-none">{day}</span>
+            <span className="text-3xl font-bold leading-none">{day}</span>
             <span className="text-md font-semibold uppercase">{month}</span>
       </ItemMedia>
       </div>

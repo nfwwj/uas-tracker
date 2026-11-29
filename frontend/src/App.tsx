@@ -68,7 +68,7 @@ export default function App() {
 
     </nav>
   </header>
-    <Home></Home>
+    <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit}></Home>
     </>
   )
 }
