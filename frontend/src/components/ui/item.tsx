@@ -40,7 +40,9 @@ const itemVariants = cva(
     variants: {
       variant: {
         default: "border-transparent",
-        outline: "border-border bg-card",
+        // outline: "border-border bg-card",
+        // ring instead of a border colour, same as the table (table.tsx); border-transparent keeps the 1px so size doesn't change
+        outline: "border-transparent bg-card ring-1 ring-foreground/30",
         muted: "border-transparent bg-muted/50",
       },
       size: {

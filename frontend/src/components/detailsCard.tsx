@@ -59,13 +59,12 @@ function DetailsCard({ permit, onDelete }: { permit: Permit, onDelete: (permit: 
 
   return(
     <>
-        <Card className="animate-enter">
+        <Card className="animate-enter max-h-(--column-h)" style={{ animationDelay: "50ms" }}>
           <CardHeader>
             <p className="text-xs font-medium text-muted-foreground animate-pulse">CURRENTLY DISPLAYING</p>
             <CardTitle>{permit.applicationNum}</CardTitle>
             <CardDescription>{permit.altitudeFt} ft · Class {permit.class}</CardDescription>
             <CardDescription>{permit.coordinates}</CardDescription>
-            <CardDescription>{activitiesQuery.data?.length ?? 0} activities pending</CardDescription>
             <DeletePermit permit={permit} onDelete={onDelete}></DeletePermit>
             {/* <CardDescription>Permit ID {permit.id ?? "?"} · Created at {permit.createdAt ?? }</CardDescription> */}
           </CardHeader>

@@ -13,6 +13,15 @@ import {
 } from "@/components/ui/popover"
 
 import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -51,7 +60,7 @@ import {
 
 import { Button } from "@/components/ui/button"
 
-import { Trash2Icon, SquarePen } from "lucide-react"
+import { Trash2Icon, SquarePen, Ghost } from "lucide-react"
 
 import {
   AlertDialog,
@@ -87,31 +96,43 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
     return (
     <>
     {/* <p className="text-2xl font-bold animate-enter"  style={{ animationDelay: "250ms" }} >Previous NOTAMs</p> */}
-    <Card className="animate-enter">
+    <Card className="animate-enter flex-1" style={{ animationDelay: "50ms" }}>
             <CardHeader>
               <CardTitle>Previous NOTAMs taken</CardTitle>
               <CardDescription>No previous NOTAMs taken.</CardDescription>
             </CardHeader>
+
+            <Empty>
+              <EmptyHeader>
+                 <EmptyMedia variant="icon" className="size-10">
+                   <Ghost className='size-5'></Ghost>
+                  </EmptyMedia>
+                <EmptyTitle>No NOTAMs taken yet.</EmptyTitle>
+                <EmptyDescription>Be the first to take one!</EmptyDescription>
+              </EmptyHeader>
+          
+            </Empty>
     </Card>
     </>
 ) 
   } 
  return (
     <>
-    {/* <p className="text-2xl font-bold animate-enter" style={{ animationDelay: "250ms" }}>Previous NOTAMs</p> */}
-  <Card className="animate-enter">
+  <Card className="animate-enter flex-1 min-h-0 [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:flex-1 [&_[data-slot=table-container]]:overflow-x-hidden" style={{ animationDelay: "50ms" }}>
           <CardHeader>
             <CardTitle>Previous NOTAMs taken</CardTitle>
             <CardDescription>Not arranged in order.</CardDescription>
           </CardHeader>
 
-          <CardContent>
-            <Table> 
-             
-              <TableHeader>
+          <CardContent className="flex min-h-0 flex-1 flex-col">
+            <Table>
+
+              {/* sticky: header stays while rows scroll; the inset shadow redraws its bottom border */}
+              <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
                 <TableRow className="cursor-default hover:bg-transparent">
                   <TableHead>Mref</TableHead>
                   <TableHead>Taken By</TableHead>
+                  <TableHead /> 
                 </TableRow>
               </TableHeader>
               <TableBody >

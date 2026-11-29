@@ -9,11 +9,6 @@
 @utility animate-enter {
   @apply animate-in fade-in-2 slide-in-from-left-2 fill-mode-both duration-600;
 }
-
-
-
-
-
 /* rainbow text */
 @keyframes rainbow-slide {
   to { background-position: 200% center; }
@@ -32,22 +27,33 @@
     /* font-size: clamp(14px, 100vw / 110, 16px); */
 
   }
+    * {
+    scrollbar-width: auto;
+    scrollbar-color: gray transparent;   /* thumb, track */
+  }
 }
 
 
 
+/* height of the permit column: 5 permit items (min-h-20 = 5rem) + 4 gaps (0.5rem).
+   use as max-h-(--column-h) so other columns don't grow past it */
+:root {
+  --column-h: calc(5 * 6.25rem + 4 * 0.5rem);
+}
+
 /* app.tsx */
 .main-layout {
   display: flex;
-  gap: 0.5rem;
-  margin-left: 2rem
+  gap: 0.75rem;
+  margin-left: 2rem;
+  margin-right: 2rem;
 }
 
 .stats-column{
   display: flex;
   flex-direction: row;
-  gap: 0.5rem;
-  margin: 2rem 2rem 1rem;
+  gap: 0.75rem;
+  margin: 1rem 2rem 1rem 2rem;
 }
 
 /* app.tsx */
@@ -65,7 +71,9 @@
 .details-column{
   display: flex;        /* gap does nothing without flex/grid */
   flex-direction: column;
-  flex: 0 0 22rem;
+  flex: 0 0 24rem;
+  max-height: var(--column-h);  /* never taller than the permit column; the prev NOTAMs card shrinks and scrolls */
+  min-height: var(--column-h);
   gap: 0.5rem;
   align-self: flex-start;
   top: 4.5rem;          /* below the sticky header (~3.5rem) + 1rem gap */
@@ -87,9 +95,10 @@
 .activity-table{
   display: flex;
   flex-direction: row;
-  gap: 0.5rem;
+  gap: 0.75rem;
   align-items: flex-start;
-  
+  flex: 1;
+
 }
 
 /* activityTable.tsx */
@@ -97,8 +106,9 @@
 .notam-form {
   display: flex;
   flex-direction: column;
-
   gap: 1rem;
+  max-height: var(--column-h);  /* never taller than the permit column; the prev NOTAMs card shrinks and scrolls */
+
 }
 
 /* app.tsx; same as .activity-column */

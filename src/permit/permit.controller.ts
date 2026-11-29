@@ -6,6 +6,7 @@ import { PermitService } from './permit.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+
 @Controller('permits')
 export class PermitController {
   constructor(private readonly permitService: PermitService) {}
@@ -22,8 +23,9 @@ export class PermitController {
   async getPendingPermits(){
     return this.permitService.getPendingPermits()
   }
-  
+
   // @UseGuards(JwtAuthGuard)
+   @UseGuards(JwtAuthGuard)
   @Get('summary') 
   async getMonthSummary() {
     return this.permitService.getMonthSummary();
