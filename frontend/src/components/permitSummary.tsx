@@ -114,7 +114,7 @@ export function StatsStrip() {
               to={data.current.data[0].dueSoon}
               mode="roll"
               easing="easeOut"
-              duration={4}
+              duration={3.5}
               trigger="load"
             />
               

@@ -65,7 +65,6 @@ function DetailsCard({ permit, onDelete }: { permit: Permit, onDelete: (permit: 
             <CardTitle>{permit.applicationNum}</CardTitle>
             <CardDescription>{permit.altitudeFt} ft · Class {permit.class}</CardDescription>
             <CardDescription>{permit.coordinates}</CardDescription>
-            <CardDescription>{activitiesQuery.data?.length ?? 0} activities pending</CardDescription>
             <DeletePermit permit={permit} onDelete={onDelete}></DeletePermit>
             {/* <CardDescription>Permit ID {permit.id ?? "?"} · Created at {permit.createdAt ?? }</CardDescription> */}
           </CardHeader>

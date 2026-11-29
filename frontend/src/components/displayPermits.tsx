@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getPermits, getTotalNumPermits } from '../api/permitAPI'
 import { type Permit} from '../types/permit'
-import { Ghost } from 'lucide-react'
+import { Ghost, TriangleExclamationPoint } from 'lucide-react'
 import {
   useQuery,
   useMutation,
@@ -39,13 +39,41 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
 
   if (isPending){
     return (
-    <div className="flex items-center gap-2 text-muted-foreground">
-      <Spinner />
-      <span>Loading permits...</span>
+      <>
+       <div className='flex flex-1 min-h-(--column-h) max-h-(--column-h)'>
+    <Card className='flex-1 max-w-none!'>
+      <Empty>
+        <EmptyHeader>
+          {/* <EmptyMedia><Ghost className='size-40 opacity-50'></Ghost></EmptyMedia> */}
+          <Spinner></Spinner>
+          <EmptyTitle>Loading permits...</EmptyTitle>
+        </EmptyHeader>
+      </Empty>
+    </Card>
     </div>
+      </>
+     
   )
   } 
-  if (error) return <p>({String(error)})</p>
+  if (error){
+      return (
+      <>
+       <div className='flex flex-1 min-h-(--column-h) max-h-(--column-h)'>
+    <Card className='flex-1 max-w-none!'>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon" className="size-10">
+            <TriangleExclamationPoint className='size-5'></TriangleExclamationPoint>
+            </EmptyMedia>
+          <EmptyTitle>Something went wrong.</EmptyTitle>
+          <EmptyDescription>{String(error)}</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    </Card>
+    </div>
+      </>  
+  )
+  }
  
   if (!permits || permits.length == 0){
     return (
@@ -62,8 +90,7 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
       </Empty>
     </Card>
     </div>
-      </>
-     
+      </>  
   )
   }
 

@@ -11,7 +11,6 @@ export async function loginUser(data: login){
 }
 export async function getMe(){
     const response = await server.get<{ user: CurrentUser | null }>('/auth/me')
-    // console.log("Get me called. Response data: ", response.data)
     return response.data.user
 }
 
