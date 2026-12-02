@@ -2,14 +2,14 @@ import {
   Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle,
 } from "@/components/ui/card"
 
-import CountUp from './ui/CountUp'
+import CountUp from '../ui/CountUp'
 
 import { Progress } from "@/components/ui/progress"
 
 import NumberFlow from '@number-flow/react'
 
 import { useQuery } from "@tanstack/react-query"
-import { getMonthSummary } from "../api/permitAPI"
+import { getMonthSummary } from "../../api/permitAPI"
 
 export function StatsStrip() {
     const { data, isPending } = useQuery({

@@ -1,7 +1,7 @@
-import { getActivities, findMrefsByPermitId, deleteNotam, editNotam} from '../api/activityAPI'
-import type {Permit } from '../types/permit'
+import { getActivities, findMrefsByPermitId, deleteNotam, editNotam} from '../../api/activityAPI'
+import type {Permit } from '../../types/permit'
 
-import GlitchText from './ui/GlitchText';
+import GlitchText from '../ui/GlitchText';
 
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -77,7 +77,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { Spinner } from './ui/spinner'
+import { Spinner } from '../ui/spinner'
 import { useRef, useState } from 'react'
 
 function ShowPreviousMrefs({permitId}: {permitId: number}){

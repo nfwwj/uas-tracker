@@ -1,13 +1,13 @@
 import { useEffect, useState , Fragment} from 'react'
 
 import {BrowserRouter, Route, Routes, Link} from "react-router-dom"
-import DetailsCard from './components/detailsCard'
-import { DisplayPermits } from './components/DisplayPermits'
+import DetailsCard from './components/home/detailsCard'
+import { DisplayPermits } from './components/home/DisplayPermits'
 import { type Permit } from './types/permit'
 
 import { Home } from './components/Home'
 
-import ShowActivityTable from './components/activityTable'
+import ShowActivityTable from './components/home/activityTable'
 import { Toaster } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
 
@@ -18,21 +18,22 @@ import { PermitSearch} from './components/searchBar'
 
 import { PlusIcon, Plane  } from 'lucide-react'
 
-import ShowPreviousMrefs from "./components/previousNotams"
+import ShowPreviousMrefs from "./components/home/previousNotams"
 
 import { useAuthStore } from './store/authStore'
 import { Spinner } from './components/ui/spinner'
-import { UserBadge } from './components/userBadge'
+import { UserBadge } from './components/home/userBadge'
 import {getMe} from "./api/authAPI"
-import {LoginPage} from './components/loginPage'
+import {LoginPage} from './components/home/loginPage'
 
-import { StatsStrip } from './components/permitSummary'
+import { StatsStrip } from './components/home/permitSummary'
 
 export default function App() {
   const user = useAuthStore((state) => state.user)
   const checked = useAuthStore((state) => state.checked)
   const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
-  
+  const [view, setView] = useState<'Home' | "Permit">('Home')
+
   useEffect(() => {
   getMe()
     .then((currentUser) => useAuthStore.getState().setUser(currentUser)) 
@@ -68,7 +69,7 @@ export default function App() {
 
     </nav>
   </header>
-    <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit}></Home>
+    <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit} onViewChange={setView}></Home>
     </>
   )
 }

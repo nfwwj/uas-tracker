@@ -1,6 +1,6 @@
-import { getActivities, findMrefsByPermitId, deleteNotam} from '../api/activityAPI'
-import { type Permit } from '../types/permit'
-import { deletePermit } from '../api/permitAPI'
+import { getActivities, findMrefsByPermitId, deleteNotam} from '../../api/activityAPI'
+import { type Permit } from '../../types/permit'
+import { deletePermit } from '../../api/permitAPI'
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { toast } from "@/components/ui/toast"
@@ -28,7 +28,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { Spinner } from './ui/spinner'
+import { Spinner } from '../ui/spinner'
 
 
 function DetailsCard({ permit, onDelete }: { permit: Permit, onDelete: (permit: Permit | null) => void }){

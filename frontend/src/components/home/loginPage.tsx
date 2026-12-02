@@ -1,7 +1,7 @@
 import { Plane } from "lucide-react"
 import { useRef } from "react"
 import { useMutation } from "@tanstack/react-query"
-import { InputGroup } from "./ui/input-group"
+import { InputGroup } from "../ui/input-group"
 
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -12,7 +12,7 @@ import { loginUser } from "@/api/authAPI"
 import { useAuthStore } from "@/store/authStore"
 
 
-import ShapeGrid from "./ui/ShapeGrid"   // the component (.jsx); it imports its own ShapeGrid.css
+import ShapeGrid from "../ui/ShapeGrid"   // the component (.jsx); it imports its own ShapeGrid.css
 
 export function LoginPage() {
   const emailRef = useRef<HTMLInputElement>(null)

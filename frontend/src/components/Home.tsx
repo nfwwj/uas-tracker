@@ -20,24 +20,24 @@ import { Ghost } from "lucide-react"
 
 import { useEffect, useState , Fragment} from 'react'
 
-import DetailsCard from './detailsCard'
-import { DisplayPermits } from './DisplayPermits'
+import DetailsCard from './home/detailsCard'
+import { DisplayPermits } from './home/DisplayPermits'
 import { type Permit } from '../types/permit'
 
 
-import ShowActivityTable from './activityTable'
+import ShowActivityTable from './home/activityTable'
 import { Toaster } from "@/components/ui/toast"
 
 import { ThemeProvider } from "@/components/theme-provider"
 
 
-import ShowPreviousMrefs from "./previousNotams"
+import ShowPreviousMrefs from "./home/previousNotams"
 
 
 
-import { StatsStrip } from './permitSummary'
+import { StatsStrip } from './home/permitSummary'
 
-export function Home({selectedPermit, onSelect}: {selectedPermit: Permit | null, onSelect: (permit: Permit | null) => void}){
+export function Home({selectedPermit, onSelect, onViewChange}: {selectedPermit: Permit | null, onSelect: (permit: Permit | null) => void, onViewChange: (view: "Home" | "Permit") => void}){
     // const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
     
     return(

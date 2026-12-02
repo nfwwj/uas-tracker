@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { getPermits, getTotalNumPermits } from '../api/permitAPI'
-import { type Permit} from '../types/permit'
+import { getPermits, getTotalNumPermits } from '../../api/permitAPI'
+import { type Permit} from '../../types/permit'
 import { Ghost, TriangleExclamationPoint } from 'lucide-react'
 import {
   useQuery,
@@ -10,7 +10,7 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 
-import { AddPermitDialog } from './addPermit'
+import { AddPermitDialog } from '../addPermit'
 import {
   Item,
   ItemActions,

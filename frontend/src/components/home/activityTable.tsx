@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { getActivities, takeNotam } from "../api/activityAPI"
+import { getActivities, takeNotam } from "../../api/activityAPI"
 import { cn } from "cn"
 import {
   Table,
