@@ -22,11 +22,15 @@
 }
 
 @layer base {
-  html {
+  /* html {
     font-size: min(16px, 100vw / 110); 
-    /* font-size: clamp(14px, 100vw / 110, 16px); */
+  
 
-  }
+  } */
+
+      html {
+      font-size: clamp(16px, min(1.74vh, 0.833vw), 24px);
+    }
     * {
     scrollbar-width: auto;
     scrollbar-color: gray transparent;   /* thumb, track */
