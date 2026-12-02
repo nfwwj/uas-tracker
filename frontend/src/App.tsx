@@ -1,32 +1,20 @@
-import { useEffect, useState , Fragment} from 'react'
+import { useEffect, useState} from 'react'
 
-import {BrowserRouter, Route, Routes, Link} from "react-router-dom"
-import DetailsCard from './components/home/detailsCard'
-import { DisplayPermits } from './components/home/DisplayPermits'
 import { type Permit } from './types/permit'
 
 import { Home } from './components/Home'
 
-import ShowActivityTable from './components/home/activityTable'
 import { Toaster } from "@/components/ui/toast"
-import { Button } from "@/components/ui/button"
 
 import { ThemeProvider } from "@/components/theme-provider"
-import { AddPermitDialog } from './components/addPermit'
-
-import { PermitSearch} from './components/searchBar'
-
-import { PlusIcon, Plane  } from 'lucide-react'
-
-import ShowPreviousMrefs from "./components/home/previousNotams"
 
 import { useAuthStore } from './store/authStore'
 import { Spinner } from './components/ui/spinner'
-import { UserBadge } from './components/home/userBadge'
+
 import {getMe} from "./api/authAPI"
 import {LoginPage} from './components/home/loginPage'
 
-import { StatsStrip } from './components/home/permitSummary'
+import { Header } from './components/Header'
 
 export default function App() {
   const user = useAuthStore((state) => state.user)
@@ -55,20 +43,7 @@ export default function App() {
    
   return(
     <>
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-background px-6 py-3"> 
-
-        <div className='flex items-center cursor-pointer'>
-          <Plane className='h-5 w-5' />
-          <span className="text-lg font-semibold">AirTrack</span>
-        </div>
-       
-    <nav className="flex gap-2">
-     <PermitSearch onSelect={setSelectedPermit} />
-     <AddPermitDialog />
-     <UserBadge />
-
-    </nav>
-  </header>
+    <Header onSelect={setSelectedPermit}></Header>
     <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit} onViewChange={setView}></Home>
     </>
   )
