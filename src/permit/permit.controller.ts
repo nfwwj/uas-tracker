@@ -24,6 +24,13 @@ export class PermitController {
     return this.permitService.getPendingPermits()
   }
 
+  @UseGuards(JwtAuthGuard)
+  @Get('all')
+  async getAllPermits(@Query('page', ParseIntPipe) page: number){
+    return this.permitService.getAllPermits(page)
+  }
+
+
   // @UseGuards(JwtAuthGuard)
    @UseGuards(JwtAuthGuard)
   @Get('summary') 

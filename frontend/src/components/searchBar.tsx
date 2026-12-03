@@ -17,7 +17,7 @@ export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void 
     queryKey: [q],
     queryFn: () => searchPermits(q),
     enabled: ready, //?
-    placeholderData: keepPreviousData //?
+    placeholderData: keepPreviousData 
   })
 
   return (

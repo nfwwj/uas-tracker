@@ -16,6 +16,8 @@ import {LoginPage} from './components/home/loginPage'
 
 import { Header } from './components/Header'
 
+import { AllPermits } from './components/allPermits'
+
 export default function App() {
   const user = useAuthStore((state) => state.user)
   const checked = useAuthStore((state) => state.checked)
@@ -43,8 +45,14 @@ export default function App() {
    
   return(
     <>
-    <Header onSelect={setSelectedPermit}></Header>
-    <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit} onViewChange={setView}></Home>
+    <Header onSelect={setSelectedPermit} onNavigate={setView}></Header>
+    {
+      view == "Home" ? (
+        <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit}></Home>
+      ) : (
+        <AllPermits></AllPermits>
+      )
+    }
     </>
   )
 }

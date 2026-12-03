@@ -37,7 +37,7 @@ import ShowPreviousMrefs from "./home/previousNotams"
 
 import { StatsStrip } from './home/permitSummary'
 
-export function Home({selectedPermit, onSelect, onViewChange}: {selectedPermit: Permit | null, onSelect: (permit: Permit | null) => void, onViewChange: (view: "Home" | "Permit") => void}){
+export function Home({selectedPermit, onSelect}: {selectedPermit: Permit | null, onSelect: (permit: Permit | null) => void}){
     // const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
     
     return(
