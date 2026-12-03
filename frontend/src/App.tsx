@@ -17,6 +17,7 @@ import {LoginPage} from './components/home/loginPage'
 import { Header } from './components/Header'
 
 import { AllPermits } from './components/allPermits'
+import { StatsStrip } from './components/home/permitSummary'
 
 export default function App() {
   const user = useAuthStore((state) => state.user)
@@ -46,6 +47,9 @@ export default function App() {
   return(
     <>
     <Header onSelect={setSelectedPermit} onNavigate={setView}></Header>
+     <div className='stats-column'>
+            <StatsStrip></StatsStrip>
+    </div>
     {
       view == "Home" ? (
         <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit}></Home>

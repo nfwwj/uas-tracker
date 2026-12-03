@@ -131,7 +131,7 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
             <Table>
 
               {/* sticky: header stays while rows scroll; the inset shadow redraws its bottom border */}
-              <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
+              <TableHeader className=" select-none sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
                 <TableRow className="cursor-default hover:bg-transparent">
                   <TableHead>Mref</TableHead>
                   <TableHead>Taken By</TableHead>

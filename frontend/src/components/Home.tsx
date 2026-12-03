@@ -42,9 +42,6 @@ export function Home({selectedPermit, onSelect}: {selectedPermit: Permit | null,
     
     return(
         <>
-        <div className='stats-column'>
-            <StatsStrip></StatsStrip>
-        </div>
         <main className="main-layout">
             <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
                 <Toaster timeout={3500} />

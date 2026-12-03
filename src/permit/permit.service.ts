@@ -209,7 +209,7 @@ export class PermitService {
   })
     const total = await this.prismaService.permit.count()
 
-    return { data, total, total_pages: Math.ceil(total / displayPerPage) }
+    return { data, total, total_pages: Math.ceil(total / displayPerPage), displayPerPage}
   }
 
 
