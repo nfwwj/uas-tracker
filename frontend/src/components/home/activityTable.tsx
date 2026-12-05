@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { getActivities, takeNotam } from "../api/activityAPI"
+import { getActivities, takeNotam } from "../../api/activityAPI"
 import { cn } from "cn"
 import {
   Table,
@@ -108,7 +108,7 @@ export default function ShowActivityTable({ permitId }: { permitId: number }){
         </TableRow>
       </TableHeader>
 
-      <TableBody className="cursor-pointer select-none">
+      <TableBody>
           {activitiesQuery.data.map((activity) => {
           const selected = selectedIds.includes(activity.id)
           const expired = new Date(activity.activityDateTime) < new Date()

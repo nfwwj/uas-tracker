@@ -1,5 +1,8 @@
-import { getActivities, findMrefsByPermitId, deleteNotam, editNotam} from '../api/activityAPI'
-import type {Permit } from '../types/permit'
+import { getActivities, findMrefsByPermitId, deleteNotam, editNotam} from '../../api/activityAPI'
+import type {Permit } from '../../types/permit'
+
+import GlitchText from '../ui/GlitchText';
+
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
@@ -74,7 +77,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { Spinner } from './ui/spinner'
+import { Spinner } from '../ui/spinner'
 import { useRef, useState } from 'react'
 
 function ShowPreviousMrefs({permitId}: {permitId: number}){
@@ -128,7 +131,7 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
             <Table>
 
               {/* sticky: header stays while rows scroll; the inset shadow redraws its bottom border */}
-              <TableHeader className="sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
+              <TableHeader className=" select-none sticky top-0 z-10 bg-card [&_th]:shadow-[inset_0_-1px_0_var(--border)]">
                 <TableRow className="cursor-default hover:bg-transparent">
                   <TableHead>Mref</TableHead>
                   <TableHead>Taken By</TableHead>
@@ -143,7 +146,25 @@ function ShowPreviousMrefs({permitId}: {permitId: number}){
                     <ShowNotamActivities permitId={permitId} mref={data.mref} />
                   </TableCell>
                 
-                  <TableCell>{data.takenBy}</TableCell>    
+                  <TableCell>{data.takenBy.toLowerCase().trim() == "model" ?  
+                    <GlitchText
+                        mode="slices"
+                        trigger="always"
+                        speed={0.5}
+                        intensity={0.2}
+                        burstDuration={0.3}
+                        offset={3}
+                        skew={2}
+                        flicker={false}
+                        fontWeight={600}
+                        enableShadows
+                        shadowColors={["#ff0000","#00ffff"]}
+                        fontSize="inherit"
+                        className='custom-class'
+                      >
+                        {data.takenBy}
+                      </GlitchText>
+                   : data.takenBy}</TableCell>    
                   <TableCell className="w-px whitespace-nowrap">
                      <div className="flex items-center justify-end gap-1">
                         <EditNotam mref={data.mref} permitId={permitId}></EditNotam>

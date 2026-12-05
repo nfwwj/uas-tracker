@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { getPermits, getTotalNumPermits } from '../api/permitAPI'
-import { type Permit} from '../types/permit'
+import { getPermits, getTotalNumPermits } from '../../api/permitAPI'
+import { type Permit} from '../../types/permit'
 import { Ghost, TriangleExclamationPoint } from 'lucide-react'
 import {
   useQuery,
@@ -10,7 +10,7 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 
-import { AddPermitDialog } from './addPermit'
+import { AddPermitDialog } from '../addPermit'
 import {
   Item,
   ItemActions,
@@ -78,8 +78,9 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
   if (!permits || permits.length == 0){
     return (
       <>
-       <div className='flex flex-1 min-h-(--column-h) max-h-(--column-h)'>
-    <Card className='flex-1 max-w-none!'>
+       {/* nothing selected: fill the row; a permit selected: shrink to the normal 16rem permit column */}
+       <div className={selectedId ? "permit-column" : "flex flex-1"}>
+    <Card className="min-h-(--column-h) max-h-(--column-h) flex-1 max-w-none! animate-enter">
       <Empty>
         <EmptyHeader>
           <EmptyMedia><Ghost className='size-40 opacity-50'></Ghost></EmptyMedia>
@@ -98,7 +99,7 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
    <>
    <div className="permit-column">
       {permits.map((permit, i)=>(
-        <div key={permit.id} className="animate-enter" style={{ animationDelay: `${i * 200}ms` }}>
+        <div key={permit.id} className="animate-enter" style={{ animationDelay: `${i * 100}ms` }}>
           <PermitCard permit={permit} onSelect={onSelect} selected={permit.id === selectedId}/>
         </div>
       ))}
@@ -122,13 +123,13 @@ export function PermitCard({ permit, onSelect, selected }: { permit: Permit, onS
       render={<button type="button" />}
       onClick={() => onSelect(permit)}
       className={cn(
-        'cursor-pointer hover:bg-muted min-h-25',
+        'cursor-pointer hover:bg-muted min-h-28',
         selected && ("bg-white text-black hover:bg-white")
       )}    
     >
       <div className='items-enter'>
         <ItemMedia className="w-10 flex-col gap-0">
-            <span className="text-2xl font-bold leading-none">{day}</span>
+            <span className="text-3xl font-bold leading-none">{day}</span>
             <span className="text-md font-semibold uppercase">{month}</span>
       </ItemMedia>
       </div>

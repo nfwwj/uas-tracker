@@ -3,11 +3,11 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { SearchIcon } from "lucide-react"
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 import { InputGroupAddon } from "@/components/ui/input-group"
-import type { Permit, searchedPermit} from "@/types/permit"
+import type { Permit} from "@/types/permit"
 
 import { searchPermits } from "@/api/permitAPI"
 
-export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void }) {
+export function PermitSearch({ onSelect, onSearch }: { onSelect: (permit: Permit) => void, onSearch: (view: "Home" | "Permit") => void }) {
   const [q, setQ] = useState<string>("")
   const [searchBy, setsearchBy] = useState<string>("Application Number")
 
@@ -17,26 +17,11 @@ export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void 
     queryKey: [q],
     queryFn: () => searchPermits(q),
     enabled: ready, //?
-    placeholderData: keepPreviousData //?
+    placeholderData: keepPreviousData 
   })
-
-  const options = ["Application Number", "Mref"]
 
   return (
     <>
-     <Combobox items={options}>
-      <ComboboxInput placeholder="Search By (WIP)" disabled className="w-48" />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(item) => (
-            <ComboboxItem key={item} value={item}>
-              {item}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
 
     <Combobox
       items={search.data ?? []}
@@ -44,7 +29,6 @@ export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void 
       inputValue={q}
       onInputValueChange={setQ}
       autoHighlight
-    
     >
      
       <ComboboxInput placeholder="CAAS/AP1/2026/1760" showTrigger={false} className="w-72">
@@ -60,7 +44,7 @@ export function PermitSearch({ onSelect }: { onSelect: (permit: Permit) => void 
         
         <ComboboxList>
           {(permitData) => (
-            <ComboboxItem key={permitData.id} onClick={() => onSelect(permitData)}>
+            <ComboboxItem key={permitData.id} onClick={() => {onSelect(permitData); onSearch("Home")} }>
               {permitData.applicationNum}
             </ComboboxItem>
           )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { CardBody, CardContainer, CardItem } from "./ui/3d-card";
+import { CardBody, CardContainer, CardItem } from "../ui/3d-card";
 
 import {X} from "lucide-react"
 

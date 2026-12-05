@@ -188,6 +188,29 @@ export class PermitService {
 
     }
     
+  async getAllPermits(page: number){
+    const displayPerPage = 5
+    const data = await this.prismaService.permit.findMany({
+      skip: page * displayPerPage - displayPerPage,
+      take: displayPerPage,
+      orderBy: { id: 'desc' },   // newest first
+      select: {
+      id: true, permitNo: true, applicationNum: true,
+      altitudeFt: true, coordinates: true, class: true,
+      _count: { select: { activities: { where: { status: 'N' } } } },   // activities left
+
+      activities: {                                                     // next activity
+        where: { status: 'N', activityDateTime: { gte: new Date() } },
+        orderBy: { activityDateTime: 'asc' },
+        select: { activityDateTime: true },
+        take: 1,
+      },
+    },
+  })
+
+    const total = await this.prismaService.permit.count()
+    return { data, total, total_pages: Math.ceil(total / displayPerPage), displayPerPage}
+  }
 
 
 

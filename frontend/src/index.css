@@ -9,6 +9,12 @@
 @utility animate-enter {
   @apply animate-in fade-in-2 slide-in-from-left-2 fill-mode-both duration-600;
 }
+
+@utility animate-exit {
+  @apply animate-out fade-out slide-out-to-right-2 fill-mode-both duration-600;
+}
+
+
 /* rainbow text */
 @keyframes rainbow-slide {
   to { background-position: 200% center; }
@@ -22,11 +28,15 @@
 }
 
 @layer base {
-  html {
+  /* html {
     font-size: min(16px, 100vw / 110); 
-    /* font-size: clamp(14px, 100vw / 110, 16px); */
+  
 
-  }
+  } */
+
+      html {
+      font-size: clamp(16px, min(1.74vh, 0.833vw), 24px);
+    }
     * {
     scrollbar-width: auto;
     scrollbar-color: gray transparent;   /* thumb, track */
@@ -38,7 +48,7 @@
 /* height of the permit column: 5 permit items (min-h-20 = 5rem) + 4 gaps (0.5rem).
    use as max-h-(--column-h) so other columns don't grow past it */
 :root {
-  --column-h: calc(5 * 6.25rem + 4 * 0.5rem);
+  --column-h: calc(5 * 7rem + 4 * 0.5rem);
 }
 
 /* app.tsx */
