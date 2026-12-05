@@ -30,7 +30,8 @@ import { Toaster } from "@/components/ui/toast"
 
 import { ThemeProvider } from "@/components/theme-provider"
 
-
+import { useQuery } from "@tanstack/react-query"
+import { getPermits } from "@/api/permitAPI"
 import ShowPreviousMrefs from "./home/previousNotams"
 
 
@@ -39,7 +40,8 @@ import { StatsStrip } from './home/permitSummary'
 
 export function Home({selectedPermit, onSelect}: {selectedPermit: Permit | null, onSelect: (permit: Permit | null) => void}){
     // const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
-    
+    const { data: permits } = useQuery({ queryKey: ["permits"], queryFn: getPermits })   // same key as DisplayPermits
+
     return(
         <>
         <main className="main-layout">
@@ -48,8 +50,8 @@ export function Home({selectedPermit, onSelect}: {selectedPermit: Permit | null,
 
                 <DisplayPermits onSelect={onSelect} selectedId={selectedPermit?.id ?? null} />
 
-                {!selectedPermit && (
-                    <NoneSelected></NoneSelected>
+                {!selectedPermit && permits && permits.length > 0 && (
+                    <NoneSelected />
                 )}
 
                 {selectedPermit && (
@@ -78,7 +80,7 @@ function NoneSelected(){
     return(
         <>
             <div className='flex flex-1 min-h-(--column-h) max-h-(--column-h)'>
-            <Card className='flex-1 max-w-none! animate-enter' style={{ animationDelay: `1000ms` }}>
+            <Card className='flex-1 max-w-none! animate-enter' style={{ animationDelay: `500ms` }}>
             <Empty>
                <EmptyHeader>
                     <EmptyMedia><Ghost className='size-40 opacity-50'></Ghost></EmptyMedia>

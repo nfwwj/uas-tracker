@@ -55,7 +55,7 @@ import axios from "axios"
 
 import type { Permit } from "@/types/permit"
 
-export function AllPermits(){
+export function AllPermits({onSelect}:{onSelect: (permit: Permit | null) => void}){
     const [currentPage, setcurrentPage] = useState<number>(1)
 
     const queryClient = useQueryClient()
@@ -93,7 +93,7 @@ export function AllPermits(){
         </CardAction>
       </CardHeader>
 
-    <div className=" flex min-h-0 flex-1 flex-col rounded-xl" style={{ animationDelay: "150ms" }}>
+    <div className=" flex min-h-0 flex-1 flex-col rounded-xl">
     
     {permitsQuery.data.total == 0 ? (
           <Empty>
@@ -124,23 +124,37 @@ export function AllPermits(){
 
         <TableBody className="text-lg">
       
-          {permitsQuery.data.data.map((permit)=>{
+          {permitsQuery.data.data.map((permit, i)=>{
 
             const next = formatDate(permit.activities[0]?.activityDateTime)
+  
             const left = permit._count.activities
-            const status = left > 0 ? "Pending" : "Completed"
+
+            let status
+            if (!next){
+              status = "Completed"
+            }
+            else{
+              status = "Pending"
+            }
+  
             return(
-                <TableRow key={permit.id} className="h-[calc((var(--column-h)-10rem)/5)]" >
+                <TableRow key={permit.id} onClick={() => {onSelect(permit)}} className="animate-enter h-[calc((var(--column-h)-10rem)/5)]" style={{ animationDelay: `${i * 100}ms` }}>
                     <TableCell>
                       <div className="flex flex-col">
                         <span>{permit.applicationNum}</span>
                         <span className="text-xs text-muted-foreground">{permit.permitNo}</span>
                       </div>
                     </TableCell>
-                    <TableCell className="font-mono">{next}</TableCell>
-                    <TableCell>{left}</TableCell>
+                    <TableCell className="font-mono">{next ? next : "-"}</TableCell>
+                    <TableCell>{next ? left : "-"}</TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={status === "Pending" ? "bg-yellow-400/15! text-yellow-400!" : ""}>{status}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Button variant="ghost">
+                        <ChevronRight className="opacity-50"></ChevronRight>
+                      </Button>
                     </TableCell>
                 </TableRow>
             )
@@ -152,7 +166,7 @@ export function AllPermits(){
     }
     </div>
 
-   <CardFooter className="text-muted-foreground">
+   <CardFooter className="text-muted-foreground justify-between">
 
       <div className="flex items-center ml-auto -mr-2.5">
         <Button variant="ghost" className="cursor-pointer"
@@ -178,7 +192,7 @@ export function AllPermits(){
 
 function formatDate(value: string) {
   if (!value){
-    return "-"
+    return null
   }
     let date = new Date(value);
     const day = date.toLocaleString('default', { day: '2-digit' });

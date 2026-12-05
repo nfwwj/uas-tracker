@@ -9,6 +9,12 @@
 @utility animate-enter {
   @apply animate-in fade-in-2 slide-in-from-left-2 fill-mode-both duration-600;
 }
+
+@utility animate-exit {
+  @apply animate-out fade-out slide-out-to-right-2 fill-mode-both duration-600;
+}
+
+
 /* rainbow text */
 @keyframes rainbow-slide {
   to { background-position: 200% center; }

@@ -25,6 +25,11 @@ export default function App() {
   const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
   const [view, setView] = useState<'Home' | "Permit">('Home')
 
+  function selectPermit(permit: Permit | null) {
+    setSelectedPermit(permit)
+    setView("Home")         
+}
+
   useEffect(() => {
   getMe()
     .then((currentUser) => useAuthStore.getState().setUser(currentUser)) 
@@ -46,7 +51,7 @@ export default function App() {
    
   return(
     <>
-    <Header onSelect={setSelectedPermit} onNavigate={setView}></Header>
+    <Header onSelect={selectPermit} onNavigate={setView} view={view}></Header>
      <div className='stats-column'>
             <StatsStrip></StatsStrip>
     </div>
@@ -54,7 +59,7 @@ export default function App() {
       view == "Home" ? (
         <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit}></Home>
       ) : (
-        <AllPermits></AllPermits>
+        <AllPermits onSelect={selectPermit}></AllPermits>
       )
     }
     </>

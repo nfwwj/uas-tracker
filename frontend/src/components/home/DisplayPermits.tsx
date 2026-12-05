@@ -78,8 +78,9 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
   if (!permits || permits.length == 0){
     return (
       <>
-       <div className='flex flex-1 min-h-(--column-h) max-h-(--column-h)'>
-    <Card className='flex-1 max-w-none!'>
+       {/* nothing selected: fill the row; a permit selected: shrink to the normal 16rem permit column */}
+       <div className={selectedId ? "permit-column" : "flex flex-1"}>
+    <Card className="min-h-(--column-h) max-h-(--column-h) flex-1 max-w-none! animate-enter">
       <Empty>
         <EmptyHeader>
           <EmptyMedia><Ghost className='size-40 opacity-50'></Ghost></EmptyMedia>
@@ -98,7 +99,7 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
    <>
    <div className="permit-column">
       {permits.map((permit, i)=>(
-        <div key={permit.id} className="animate-enter" style={{ animationDelay: `${i * 200}ms` }}>
+        <div key={permit.id} className="animate-enter" style={{ animationDelay: `${i * 100}ms` }}>
           <PermitCard permit={permit} onSelect={onSelect} selected={permit.id === selectedId}/>
         </div>
       ))}
