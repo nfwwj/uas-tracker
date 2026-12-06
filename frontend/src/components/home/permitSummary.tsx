@@ -46,14 +46,14 @@ export function StatsStrip() {
         const coveredPct = takeable === 0 ? 0 : Math.round(data.completed / takeable * 100)
  
         return (
-          <Card key={summary.month} className="flex-1 max-w-none!">
+          <Card key={summary.month} className="flex-1 max-w-none! min-w-auto! whitespace-nowrap">
             <CardHeader>
               <CardTitle className="text-2xl">{summary.month} {summary.year}</CardTitle>
             <CardDescription>{data.permits} {data.permits === 1 ? "Permit" : "Permits"} · {data.total} Activities</CardDescription>
            
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
-        
+            
               <div className="flex items-baseline gap-2">
                 <span className="text-5xl font-semibold font-mono">
                   <CountUp
@@ -79,7 +79,7 @@ export function StatsStrip() {
       </div>
 
       <div className="flex flex-[2]">
-        <Card className="flex-1 max-w-none!">
+        <Card className="flex-1 max-w-none! min-w-auto! whitespace-nowrap">
         <CardHeader>
           <CardTitle className="text-2xl">NOTAMs taken</CardTitle>
           <CardDescription>{data.current.month} {data.current.year}</CardDescription>
@@ -101,7 +101,7 @@ export function StatsStrip() {
       </div>
 
         <div className="flex flex-[2]">
-        <Card className="flex-1  max-w-none! ring-yellow-400/50">
+        <Card className="flex-1  max-w-none! ring-yellow-400/50 min-w-auto! whitespace-nowrap">
         <CardHeader>
           <CardTitle className="text-2xl">Starting within 72hrs</CardTitle>
           <CardDescription>{data.current.month} {data.current.year}</CardDescription>

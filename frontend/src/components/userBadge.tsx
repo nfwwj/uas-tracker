@@ -60,13 +60,16 @@ export function UserBadge() {
   <PopoverTrigger
     render={<Item variant="outline" className="w-fit! min-w-0! py-0.5! cursor-pointer" />}
   >
-    <ItemMedia>
+    <div className="flex flex-row items-center gap-2">
+      <ItemMedia>
       <Avatar size="sm"></Avatar>
     </ItemMedia>
     <ItemContent>
       {/* <span>(ID: {user.userId})</span> */}
       <ItemTitle>{user.username}</ItemTitle>
     </ItemContent>
+    </div>
+    
   </PopoverTrigger>
 
   <PopoverContent className="w-fit">

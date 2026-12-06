@@ -20,11 +20,17 @@ export class ActivityController {
   // }
   
  
-  @UseGuards(JwtAuthGuard)
+  // @UseGuards(JwtAuthGuard)
   @Get() // GET /api/activities?permitId=1[&mref=M202601234]
   async getActivities(@Query('permitId', ParseIntPipe) permitId: number,
                       @Query('mref') mref?: string) {
     return this.activityService.getActivities(permitId, mref);
+  }
+
+  // @UseGuards(JwtAuthGuard)
+  @Get('all')
+  async getAllNOTAMs(@Query('page', ParseIntPipe) page: number){
+    return this.activityService.getAllNOTAMs(page)
   }
 
   // always [{ mref, takenBy }]: the permit's unique mrefs (prev NOTAMs table)
@@ -54,5 +60,7 @@ export class ActivityController {
     await sleep(1500);
     return this.activityService.deleteNotam(data);
   }
+
+  
 
 }

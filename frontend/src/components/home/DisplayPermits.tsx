@@ -84,8 +84,8 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
       <Empty>
         <EmptyHeader>
           <EmptyMedia><Ghost className='size-40 opacity-50'></Ghost></EmptyMedia>
-          <EmptyTitle>No outstanding permits to show.</EmptyTitle>
-          <EmptyDescription>Be the first to add one!</EmptyDescription>
+          <EmptyTitle>Hmm... Nothing to show here.</EmptyTitle>
+          <EmptyDescription>No outstanding permits.</EmptyDescription>
           <AddPermitDialog />
         </EmptyHeader>
       </Empty>

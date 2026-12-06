@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { useAuthStore } from './store/authStore'
 import { Spinner } from './components/ui/spinner'
 
+import { AllNOTAMs } from './components/allNOTAMs'
 import {getMe} from "./api/authAPI"
 import {LoginPage} from './components/home/loginPage'
 
@@ -23,7 +24,7 @@ export default function App() {
   const user = useAuthStore((state) => state.user)
   const checked = useAuthStore((state) => state.checked)
   const [selectedPermit, setSelectedPermit] = useState<Permit | null>(null)
-  const [view, setView] = useState<'Home' | "Permit">('Home')
+  const [view, setView] = useState<'Home' | "Permit" | "NOTAM">('Home')
 
   function selectPermit(permit: Permit | null) {
     setSelectedPermit(permit)
@@ -55,13 +56,9 @@ export default function App() {
      <div className='stats-column'>
             <StatsStrip></StatsStrip>
     </div>
-    {
-      view == "Home" ? (
-        <Home selectedPermit = {selectedPermit} onSelect={setSelectedPermit}></Home>
-      ) : (
-        <AllPermits onSelect={selectPermit}></AllPermits>
-      )
-    }
+    {view == "Home" && <Home selectedPermit={selectedPermit} onSelect={setSelectedPermit}></Home>}
+    {view == "Permit" && <AllPermits onSelect={selectPermit}></AllPermits>}
+    {view == "NOTAM" && <AllNOTAMs onSelect={selectPermit}></AllNOTAMs>}
     </>
   )
 }
