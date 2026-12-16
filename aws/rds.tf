@@ -1,0 +1,30 @@
+data "aws_secretsmanager_secret_version" "DB_USERNAME" {
+  secret_id = aws_secretsmanager_secret.DB_USERNAME.id
+}
+
+data "aws_secretsmanager_secret_version" "DB_PASSWORD" {
+  secret_id = aws_secretsmanager_secret.DB_PASSWORD.id
+}
+
+
+resource "aws_db_instance" "postgres" {
+  identifier        = "airtrack-db-instance"
+  engine            = "postgres"
+  instance_class    = "db.t3.micro"
+  allocated_storage = 20
+  engine_version    = "16"
+  skip_final_snapshot    = true
+    apply_immediately = true
+  db_name           = "airtrack"
+   username          = data.aws_secretsmanager_secret_version.DB_USERNAME.secret_string
+  password          = data.aws_secretsmanager_secret_version.DB_PASSWORD.secret_string
+  multi_az          = false
+  publicly_accessible = false
+  backup_retention_period = 7
+  storage_type      = "gp3"
+  storage_encrypted = true
+}
+
+output "postgres_endpoint" {
+     value = aws_db_instance.postgres.endpoint
+}
