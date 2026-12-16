@@ -7,7 +7,7 @@ import type { Permit} from "@/types/permit"
 
 import { searchPermits } from "@/api/permitAPI"
 
-export function PermitSearch({ onSelect, onSearch }: { onSelect: (permit: Permit) => void, onSearch: (view: "Home" | "Permit") => void }) {
+export function PermitSearch({ onSelect, onSearch }: { onSelect: (permit: Permit) => void, onSearch: (view: "Home" | "Permit" | "NOTAM") => void }) {
   const [q, setQ] = useState<string>("")
   const [searchBy, setsearchBy] = useState<string>("Application Number")
 
@@ -29,9 +29,10 @@ export function PermitSearch({ onSelect, onSearch }: { onSelect: (permit: Permit
       inputValue={q}
       onInputValueChange={setQ}
       autoHighlight
+    
     >
      
-      <ComboboxInput placeholder="CAAS/AP1/2026/1760" showTrigger={false} className="w-72">
+      <ComboboxInput placeholder="CAAS/AP1/2026/1760" showTrigger={false} className="w-48">
       <InputGroupAddon align="inline-end">
           <SearchIcon />
         </InputGroupAddon>

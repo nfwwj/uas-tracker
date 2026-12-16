@@ -1,11 +1,11 @@
 import { Plane } from "lucide-react"
 import { PermitSearch } from "./searchBar"
 import { AddPermitDialog } from "./addPermit"
-import { UserBadge } from "./home/userBadge"
+import { UserBadge } from "./userBadge"
 import type { Permit } from "@/types/permit"
 import { Button } from "./ui/button"
 
-export function Header({onSelect, onNavigate, view} : {onSelect: (permit: Permit | null) => void, onNavigate: (view: "Home" | "Permit")=>void, view: "Home" | "Permit"}){
+export function Header({onSelect, onNavigate, view} : {onSelect: (permit: Permit | null) => void, onNavigate: (view: "Home" | "Permit" | "NOTAM")=>void, view: "Home" | "Permit" | "NOTAM"}){
     return(
         <>
             <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-background px-6 py-3"> 
@@ -16,10 +16,12 @@ export function Header({onSelect, onNavigate, view} : {onSelect: (permit: Permit
             </div>
 
              <div className="mr-auto ml-6 flex gap-2">
-                     <Button variant={view === "Home" ? "secondary" : "ghost"} aria-current={view === "Home" ? "page" : undefined}
+                     <Button variant={view === "Home" ? "secondary" : "ghost"}
                     className="cursor-pointer" onClick={() => onNavigate("Home")}>Home</Button>
-                    <Button variant={view === "Permit" ? "secondary" : "ghost"} aria-current={view === "Permit" ? "page" : undefined}
+                    <Button variant={view === "Permit" ? "secondary" : "ghost"}
                     className="cursor-pointer" onClick={() => onNavigate("Permit")}>Permits</Button>
+                    <Button variant={view === "NOTAM" ? "secondary" : "ghost"}
+                    className="cursor-pointer" onClick={() => onNavigate("NOTAM")}>NOTAMs</Button>
                 </div>
             
             <nav className="flex gap-2">

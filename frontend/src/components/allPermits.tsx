@@ -83,6 +83,8 @@ export function AllPermits({onSelect}:{onSelect: (permit: Permit | null) => void
     }
   }
 
+
+
   return (
     <>
     <main className="main-layout">
@@ -103,8 +105,8 @@ export function AllPermits({onSelect}:{onSelect: (permit: Permit | null) => void
                 </Ghost>
               </EmptyMedia>
             
-              <EmptyTitle>No permits to show.</EmptyTitle>
-              <EmptyDescription>Be the first the add one!</EmptyDescription>
+              <EmptyTitle>Hmm... Nothing to show here.</EmptyTitle>
+              <EmptyDescription>Be the first to add one!</EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
 
@@ -123,7 +125,7 @@ export function AllPermits({onSelect}:{onSelect: (permit: Permit | null) => void
         </TableHeader>
 
         <TableBody className="text-lg">
-      
+
           {permitsQuery.data.data.map((permit, i)=>{
 
             const next = formatDate(permit.activities[0]?.activityDateTime)
@@ -151,7 +153,7 @@ export function AllPermits({onSelect}:{onSelect: (permit: Permit | null) => void
                     <TableCell>
                       <Badge variant="secondary" className={status === "Pending" ? "bg-yellow-400/15! text-yellow-400!" : ""}>{status}</Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="text-right">
                       <Button variant="ghost">
                         <ChevronRight className="opacity-50"></ChevronRight>
                       </Button>

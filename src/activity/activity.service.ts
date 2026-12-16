@@ -68,4 +68,26 @@ export class ActivityService {
       data: { status: 'N', mref: null, takenBy: null },
     });
   }
+
+   async getAllNOTAMs(page: number){
+      const displayPerPage = 5
+      let data = await this.prismaService.activity.findMany({
+        where: { mref: { not: null } },
+        distinct: ['mref'],
+        orderBy: [{  mref: 'desc' }, {activityDateTime: 'asc'}],
+        skip: page * displayPerPage - displayPerPage,
+        take: displayPerPage,
+        select: { mref: true, permitId: true, takenBy: true, activityDateTime: true, permit: {omit:{fullText: true}} }
+      })
+
+      const total = await this.prismaService.activity.groupBy({
+        by:["mref"],
+        where:{mref:{not:null}}
+      })
+
+      
+      
+   
+    return { data, total: total.length, total_pages: Math.ceil(total.length / displayPerPage), displayPerPage}
+}
 }
