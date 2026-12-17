@@ -23,6 +23,7 @@ resource "aws_db_instance" "postgres" {
   backup_retention_period = 7
   storage_type      = "gp3"
   storage_encrypted = true
+  vpc_security_group_ids = [aws_security_group.rds.id]
 }
 
 output "postgres_endpoint" {
