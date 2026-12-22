@@ -13,7 +13,7 @@ export class AuthController {
   constructor(private authService: AuthService,
               private readonly adapterHost: HttpAdapterHost){}
   
-  @Throttle({ default: { limit: 3, ttl: 1000 * 60} })
+  // @Throttle({ default: { limit: 3, ttl: 1000 * 60} })
   @Post('login')
   async login(@Body() data: LoginUserDTO,
               @Res({passthrough:true}) res: unknown) {

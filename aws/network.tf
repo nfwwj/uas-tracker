@@ -61,6 +61,8 @@ resource "aws_vpc_security_group_ingress_rule" "task-sg-in" {
 resource "aws_vpc_security_group_egress_rule" "task-sg-out" {
   description       = "outbound SG for task - open all port"
   security_group_id = aws_security_group.task.id
+
+  // public ip so task can reach external AWS services like ECR to pull image, Secrets Manager for secrets
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }

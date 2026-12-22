@@ -19,6 +19,7 @@ resource "aws_ecs_task_definition" "task" {
   cpu                      = "512"
   memory                   = "1024"
   execution_role_arn       = aws_iam_role.task_execution.arn
+  task_role_arn = aws_iam_role.task.arn
 
   runtime_platform {
     operating_system_family = "LINUX"
@@ -64,6 +65,8 @@ resource "aws_ecs_service" "service" {
   # ]
   depends_on  = [aws_lb_listener.alb-listener]
   launch_type = "FARGATE"
+
+  enable_execute_command = true
 
   network_configuration {
     subnets          = data.aws_subnets.default.ids

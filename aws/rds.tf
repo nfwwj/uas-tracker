@@ -26,6 +26,6 @@ resource "aws_db_instance" "postgres" {
   vpc_security_group_ids = [aws_security_group.rds.id]
 }
 
-output "postgres_endpoint" {
+output "postgres_endpoint" { // add rds instance name
      value = aws_db_instance.postgres.endpoint
 }
