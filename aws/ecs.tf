@@ -85,7 +85,21 @@ output "latest_image" {
   value = "image: ${aws_ecr_repository.app.repository_url}@${data.aws_ecr_image.image.image_digest}"
 }
 
+output "cluster" {
+  value = aws_ecs_cluster.cluster.name
+}
 
+output "service"   { 
+  value = aws_ecs_service.service.name 
+  }
+
+output "container" { 
+  value = aws_ecs_task_definition.task.container_definitions.name
+}   
+
+output "container2" { 
+  value = jsondecode(aws_ecs_task_definition.task.container_definitions)[0].name
+}  
 
 
 

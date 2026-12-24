@@ -29,3 +29,9 @@ resource "aws_db_instance" "postgres" {
 output "postgres_endpoint" { // add rds instance name
      value = aws_db_instance.postgres.endpoint
 }
+
+output "postgres_endpoint2" { // add rds instance name
+     value = "postgresql://"+"{username}"+"{password}"+"@"+aws_db_instance.postgres.endpoint
+}
+
+output "rds"    { value = aws_db_instance.postgres.address }
