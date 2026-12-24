@@ -35,8 +35,8 @@ resource "aws_ecs_task_definition" "task" {
 
 
       secrets = [
-        { name = "DATABASE_URL", valueFrom = "${aws_secretsmanager_secret.DATABASE_URL.arn}:DATABASE_URL::"},
-        { name = "JWT_SECRET", valueFrom = "${aws_secretsmanager_secret.JWT_SECRET.arn}:JWT_SECRET::" },
+        { name = "DATABASE_URL", valueFrom = "${aws_secretsmanager_secret.DATABASE_URL.arn}"},
+        { name = "JWT_SECRET", valueFrom = "${aws_secretsmanager_secret.JWT_SECRET.arn}" },
       ]
 
       logConfiguration = {
