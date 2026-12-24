@@ -1,11 +1,11 @@
+// reads the current secret
 data "aws_secretsmanager_secret_version" "DB_USERNAME" {
-  secret_id = aws_secretsmanager_secret.DB_USERNAME.id
+  secret_id = aws_secretsmanager_secret.DB_USERNAME.arn
 }
 
 data "aws_secretsmanager_secret_version" "DB_PASSWORD" {
-  secret_id = aws_secretsmanager_secret.DB_PASSWORD.id
+  secret_id = aws_secretsmanager_secret.DB_PASSWORD.arn
 }
-
 
 resource "aws_db_instance" "postgres" {
   identifier        = "airtrack-db-instance"

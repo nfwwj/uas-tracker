@@ -1,4 +1,4 @@
-// define iam role, assumed by ecs tasks only
+// define iam role, assumed by ecs tasks only. specifically for ecs task execution
 resource "aws_iam_role" "task_execution" {
   name = "airtrack-task-execution"
   assume_role_policy = jsonencode({
@@ -7,7 +7,7 @@ resource "aws_iam_role" "task_execution" {
   })
 }
 
-// attach an aws-managed policy (task exec) to role
+// attach an existing aws-managed policy (task exec) to role
 resource "aws_iam_role_policy_attachment" "task_execution" {
   role       = aws_iam_role.task_execution.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
@@ -26,6 +26,7 @@ resource "aws_iam_role_policy" "task_execution_secrets" {
   })
 }
 
+// ecs task iam role
 resource "aws_iam_role" "task" {
   name = "airtrack-task"
   assume_role_policy = jsonencode({
@@ -38,6 +39,7 @@ resource "aws_iam_role" "task" {
   })
 }
 
+// iam permissions for aws sm session
 resource "aws_iam_role_policy" "task_ssm" {
   role = aws_iam_role.task.id
   policy = jsonencode({
