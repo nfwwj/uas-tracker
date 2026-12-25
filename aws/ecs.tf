@@ -33,7 +33,7 @@ resource "aws_ecs_task_definition" "task" {
       essential    = true
       portMappings = [{ containerPort = 3000, protocol = "tcp" }]
 
-
+      // ECS looks up secret values directly. .arn gives it a pointer to the secret, do don't require lookup.
       secrets = [
         { name = "DATABASE_URL", valueFrom = "${aws_secretsmanager_secret.DATABASE_URL.arn}"},
         { name = "JWT_SECRET", valueFrom = "${aws_secretsmanager_secret.JWT_SECRET.arn}" },
@@ -94,10 +94,6 @@ output "service"   {
   }
 
 output "container" { 
-  value = aws_ecs_task_definition.task.container_definitions.name
-}   
-
-output "container2" { 
   value = jsondecode(aws_ecs_task_definition.task.container_definitions)[0].name
 }  
 

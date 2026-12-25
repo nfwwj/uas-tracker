@@ -16,6 +16,7 @@ resource "aws_db_instance" "postgres" {
   skip_final_snapshot    = true
     apply_immediately = true
   db_name           = "airtrack"
+  // RDS needs the actual value itself, can't look up.
    username          = data.aws_secretsmanager_secret_version.DB_USERNAME.secret_string
   password          = data.aws_secretsmanager_secret_version.DB_PASSWORD.secret_string
   multi_az          = false
@@ -26,12 +27,12 @@ resource "aws_db_instance" "postgres" {
   vpc_security_group_ids = [aws_security_group.rds.id]
 }
 
-output "postgres_endpoint" { // add rds instance name
-     value = aws_db_instance.postgres.endpoint
+// for DATABASE_URL for ECS task
+output "postgres_endpoint" { 
+  value     = "postgresql://{DB_USERNAME}:{DB_PASSWORD}@${aws_db_instance.postgres.endpoint}/${aws_db_instance.postgres.db_name}?sslmode=require"
 }
 
-output "postgres_endpoint2" { // add rds instance name
-     value = "postgresql://"+"{username}"+"{password}"+"@"+aws_db_instance.postgres.endpoint
+// for AWS SM Session host
+output "rds"    {
+   value = aws_db_instance.postgres.address 
 }
-
-output "rds"    { value = aws_db_instance.postgres.address }
