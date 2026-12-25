@@ -19,6 +19,7 @@ resource "aws_ecs_task_definition" "task" {
   cpu                      = "512"
   memory                   = "1024"
   execution_role_arn       = aws_iam_role.task_execution.arn
+  task_role_arn = aws_iam_role.task.arn
 
   runtime_platform {
     operating_system_family = "LINUX"
@@ -32,10 +33,10 @@ resource "aws_ecs_task_definition" "task" {
       essential    = true
       portMappings = [{ containerPort = 3000, protocol = "tcp" }]
 
-
+      // ECS looks up secret values directly. .arn gives it a pointer to the secret, do don't require lookup.
       secrets = [
-        { name = "DATABASE_URL", valueFrom = "${aws_secretsmanager_secret.DATABASE_URL.arn}:DATABASE_URL::"},
-        { name = "JWT_SECRET", valueFrom = "${aws_secretsmanager_secret.JWT_SECRET.arn}:JWT_SECRET::" },
+        { name = "DATABASE_URL", valueFrom = "${aws_secretsmanager_secret.DATABASE_URL.arn}"},
+        { name = "JWT_SECRET", valueFrom = "${aws_secretsmanager_secret.JWT_SECRET.arn}" },
       ]
 
       logConfiguration = {
@@ -65,6 +66,8 @@ resource "aws_ecs_service" "service" {
   depends_on  = [aws_lb_listener.alb-listener]
   launch_type = "FARGATE"
 
+  enable_execute_command = true
+
   network_configuration {
     subnets          = data.aws_subnets.default.ids
     security_groups  = [aws_security_group.task.id]
@@ -82,7 +85,17 @@ output "latest_image" {
   value = "image: ${aws_ecr_repository.app.repository_url}@${data.aws_ecr_image.image.image_digest}"
 }
 
+output "cluster" {
+  value = aws_ecs_cluster.cluster.name
+}
 
+output "service"   { 
+  value = aws_ecs_service.service.name 
+  }
+
+output "container" { 
+  value = jsondecode(aws_ecs_task_definition.task.container_definitions)[0].name
+}  
 
 
 

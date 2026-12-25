@@ -61,6 +61,23 @@ resource "aws_vpc_security_group_ingress_rule" "task-sg-in" {
 resource "aws_vpc_security_group_egress_rule" "task-sg-out" {
   description       = "outbound SG for task - open all port"
   security_group_id = aws_security_group.task.id
+
+  // public ip so task can reach external AWS services like ECR to pull image, Secrets Manager for secrets
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }
+
+resource "aws_security_group" "rds"{
+  name = "airtrack-rds-sg"
+  vpc_id = data.aws_vpc.default.id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "rds-sg-in" {
+  description                  = "inbound SG for rds - only accepts traffic into port 5432, from task SG"
+  security_group_id            = aws_security_group.rds.id
+  referenced_security_group_id = aws_security_group.task.id
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
+}
+

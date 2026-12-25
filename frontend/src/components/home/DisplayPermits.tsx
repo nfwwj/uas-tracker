@@ -79,7 +79,7 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
     return (
       <>
        {/* nothing selected: fill the row; a permit selected: shrink to the normal 16rem permit column */}
-       <div className={selectedId ? "permit-column" : "flex flex-1"}>
+       
     <Card className="min-h-(--column-h) max-h-(--column-h) flex-1 max-w-none! animate-enter">
       <Empty>
         <EmptyHeader>
@@ -90,7 +90,7 @@ export function DisplayPermits({ onSelect, selectedId }: {onSelect: (permit: Per
         </EmptyHeader>
       </Empty>
     </Card>
-    </div>
+  
       </>  
   )
   }
