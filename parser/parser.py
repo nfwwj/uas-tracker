@@ -223,20 +223,4 @@ def check_all_found(table, row_matches):
 
 
 
-str = """Application No. : CAAS/AP1/2026/3824
-Permit No. : AP1/20261012/0005/UOP/0673
-Activity Date Activity Time Operating Altitude
-25 October 2026 0700LT
- to 1800LT
-1000 ft above mean sea level
-31 October 2026 0700LT
- to 1800LT
-01 November 2026 0700LT
- to 1800LT
-07 November 2026  to 09 November
-2026
-0700LT
- to 1800LT
-012345.44N 1034321.23E"""
-
-extract_uas_data(str)
+# print(extract_uas_data(str))
