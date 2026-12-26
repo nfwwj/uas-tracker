@@ -76,8 +76,7 @@ def extract_coordinates_from_pdf(text):
         if int(lat_min) > 59 or int(lon_min) > 59 or float(lat_sec) >= 60 or float(lon_sec) >= 60:
             raise ValueError
         return coords
-    except ValueError:
-            raise 
+    
     except:
         raise ValueError("Coordinates in incorrect format.")
 
@@ -106,6 +105,10 @@ def extract_activities_from_pdf(text):
         # Removes operating altitude text as it sits between the activity data    
         table = re.sub(r"\d+\s*ft\s+above\s+mean\s+sea\s+level|\(AMSL\)", " ", table, flags=re.IGNORECASE)
 
+        special = set(re.findall(r"[^A-Za-z0-9\s.]", table))
+        if special:
+            raise ValueError(f"Special character(s) found in activity table: {' '.join(sorted(special))}")
+
         date = r"\d{1,2}[\s-]+[A-Za-z]+[\s-]+\d+"
         row_pattern = re.compile(
             rf"\b(?P<date>{date}(?:\s+to\s+{date})?)\s+"
@@ -125,11 +128,14 @@ def extract_activities_from_pdf(text):
             activity_date = " ".join(match["date"].strip().split())
             activity_time = " ".join(match["time"].strip().split())
 
+            end_date = activity_date.split(" to ")[-1] if len(activity_date.split(" to ")) > 1 else None
+            end_time = activity_time.split(" to ")[1]
+
             rows.append(
                 {
                     "activityDate": activity_date,
                     "activityTime": activity_time,
-                    "activityDateTime": convert_to_dtobj(activity_date, activity_time).isoformat(),
+                    "activityDateTime": convert_to_dtobj(activity_date, activity_time, end_date, end_time).isoformat(),
                 }
             )
    
@@ -146,40 +152,53 @@ def extract_activities_from_pdf(text):
         raise ValueError("Something went wrong in extracting activity date and time.")
 
 
-def convert_to_dtobj(activity_date, activity_time):
+def convert_to_dtobj(activity_date, activity_time, activity_end_date, activity_end_time):
     ''''''
-    DATE_PATTERN = re.compile(r"\b(\d{1,2})[\s-]+([A-Za-z]+)[\s-]+(\d+)\b")
-    TIME_PATTERN = re.compile(r"(\d{2})(\d{2})\s*LT", re.IGNORECASE)
 
-    # Splits date and time into different parts
-    date_match = DATE_PATTERN.search(activity_date)
-    time_match = TIME_PATTERN.search(activity_time)
+    def convert(date,time):
+        DATE_PATTERN = re.compile(r"\b(\d{1,2})[\s-]+([A-Za-z]+)[\s-]+(\d+)\b")
+        TIME_PATTERN = re.compile(r"(\d{2})(\d{2})\s*LT", re.IGNORECASE)
 
-    SGT = timezone(timedelta(hours=8))
+        # Splits date and time into different parts
+        date_match = DATE_PATTERN.search(date)
+        time_match = TIME_PATTERN.search(time)
 
-    MONTHS = {
-          "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8,
-          "september": 9, "october": 10, "november": 11, "december": 12}
+        SGT = timezone(timedelta(hours=8))
 
-    if not date_match or not time_match:
-        raise ValueError(f"Unrecognised activity date/time: '{activity_date}', '{activity_time}'")
+        MONTHS = {
+            "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8,
+            "september": 9, "october": 10, "november": 11, "december": 12}
 
-    day = date_match[1]
-    month_name = date_match[2]
-    year = date_match[3]
+        if not date_match or not time_match:
+            raise ValueError(f"Unrecognised activity date/time: '{date}', '{time}'")
 
-    hour = time_match[1]
-    min = time_match[2]
+        day = date_match[1]
+        month_name = date_match[2]
+        year = date_match[3]
 
-    month = MONTHS.get(month_name.lower())
-    if month is None:
-        raise ValueError(f"Unrecognised month in '{activity_date}'")
+        hour = time_match[1]
+        min = time_match[2]
 
-    if len(year) != 4:
-        raise ValueError(f"Year incorrectly formatted '{activity_date}'")
+        month = MONTHS.get(month_name.lower())
+        if month is None:
+            raise ValueError(f"Unrecognised month in '{activity_date}'")
 
-    # datetime() itself raises ValueError for impossible dates/times
-    return datetime(int(year), int(month), int(day), int(hour), int(min), tzinfo=SGT)
+        if len(year) != 4:
+            raise ValueError(f"Year incorrectly formatted '{activity_date}'")
+
+        return datetime(int(year), int(month), int(day), int(hour), int(min), tzinfo=SGT)
+
+    start = convert(activity_date, activity_time)
+
+    if activity_end_date:
+        end = convert(activity_end_date, activity_end_time)
+    else:
+        end = convert(activity_date, activity_end_time)
+
+    if start > end:
+        raise ValueError(f"Activity ends before it starts: '{activity_date}', '{activity_time}'")
+    
+    return start
 
 def check_all_found(table, row_matches):
     '''finds every time range in table (representing the num of activity records that SHOULD exist),
@@ -205,16 +224,16 @@ def check_all_found(table, row_matches):
 
 
 
-str = """
-Application No. : CAAS/AB/2026/0001
-Permit No. : AB1/20260009/0002/ABC/0002
+# str = """
+# Application No. : CAAS/AB/2026/0001
+# Permit No. : AB1/20260009/0002/ABC/0002
  
-Activity Date Activity Time Operating Altitude
-13 february 2026 0230LT to 2359LT
-1200 ft above mean sea level (AMSL)
-27 May 2026 0000LT to 2359LT
-30 May 2026 to 31 May 2026 0000LT to 2359LT
+# Activity Date Activity Time Operating Altitude
+# 13 february 2026 0230LT to 2359LT
+# 1200 ft above mean sea level (AMSL)
+# 27 May 2026 0000LT to 2359LT
+# 30 May 2026 to 31 May 2026 0000LT to 2359LT
 
-012345.54N 1034312.32E
-"""
-print(extract_uas_data(str))
+# 012345.54N 1034312.32E
+# """
+# print(extract_uas_data(str))
