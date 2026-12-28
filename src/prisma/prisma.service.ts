@@ -1,8 +1,7 @@
-
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client';
-import "dotenv/config";
+import 'dotenv/config';
 
 @Injectable()
 export class PrismaService
@@ -11,7 +10,7 @@ export class PrismaService
 {
   constructor() {
     const adapter = new PrismaPg({
-      connectionString: process.env.DATABASE_URL
+      connectionString: process.env.DATABASE_URL,
     });
     super({ adapter });
   }

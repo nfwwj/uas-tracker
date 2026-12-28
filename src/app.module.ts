@@ -13,7 +13,13 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'node:path';
 
 @Module({
-  imports: [PrismaModule, ActivityModule, PermitModule, AuthModule, UserModule, ThrottlerModule.forRoot({
+  imports: [
+    PrismaModule,
+    ActivityModule,
+    PermitModule,
+    AuthModule,
+    UserModule,
+    ThrottlerModule.forRoot({
       throttlers: [
         {
           ttl: seconds(60),
@@ -21,16 +27,19 @@ import { join } from 'node:path';
         },
       ],
     }),
-//   ServeStaticModule.forRoot({ //remove this during aws
-//   rootPath: join(__dirname, '..', 'frontend','dist'),
-//   exclude: ['/api/{*path}'],
-// })
-// ,
-],
+    //   ServeStaticModule.forRoot({ //remove this during aws
+    //   rootPath: join(__dirname, '..', 'frontend','dist'),
+    //   exclude: ['/api/{*path}'],
+    // })
+    // ,
+  ],
   controllers: [AppController, HealthController],
-  providers: [AppService, {
+  providers: [
+    AppService,
+    {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
-    },]
+    },
+  ],
 })
 export class AppModule {}

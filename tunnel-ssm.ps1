@@ -1,3 +1,4 @@
+#local machine port that connects out to aws sm session
 $LocalPort = 5433
 $ErrorActionPreference = 'Stop' 
 
@@ -25,7 +26,7 @@ Write-Host "taskId: $taskId"
 $runtimeId = aws ecs describe-tasks --cluster $cluster --tasks $task --query "tasks[0].containers[?name=='$container'].runtimeId | [0]" --output text
 Write-Host "runtimeId: $runtimeId"
 
-starting a AWS SM session which connects to ECS task instance and port forwards to RDS
+# starts a AWS SM session which connects to ECS task instance and port forwards to RDS
 aws ssm start-session `
   --target "ecs:${cluster}_${taskId}_${runtimeId}" `
   --document-name AWS-StartPortForwardingSessionToRemoteHost `

@@ -12,12 +12,12 @@ resource "aws_cloudfront_origin_access_control" "frontend" {
 
 data "aws_iam_policy_document" "frontend" {
   statement {
-    sid    = "AllowCloudFrontServicePrincipalReadWrite"
+    sid    = "AllowCloudFrontServicePrincipalRead"
     effect = "Allow"
 
     actions = [
-      "s3:GetObject",
-      "s3:PutObject",
+      "s3:GetObject"
+
     ]
 
     resources = [

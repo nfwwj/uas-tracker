@@ -4,6 +4,6 @@ import { PermitController } from './permit.controller';
 
 @Module({
   providers: [PermitService],
-  controllers: [PermitController]
+  controllers: [PermitController],
 })
 export class PermitModule {}
